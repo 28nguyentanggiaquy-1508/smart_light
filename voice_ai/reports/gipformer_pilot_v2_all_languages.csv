@@ -1,0 +1,13 @@
+﻿path,session,language,reference,transcript,expected,raw_intent,predicted,correct,exact_transcript,rms,seconds
+silence/pilot02/55a65e16cc8644da.wav,pilot02,none,,Ừ,silence,unknown,silence,1,0,0.0030027851462364197,0.09106299999984913
+turn_on/pilot02/e6759de8b1ae4182.wav,pilot02,vi,Mở đèn,MỞ ĐÈN,turn_on,turn_on,turn_on,1,1,0.0237163994461298,0.08436930000243592
+turn_on/pilot02/b250f86b9f314164.wav,pilot02,vi,Bật đèn,BẬT ĐÈN,turn_on,turn_on,turn_on,1,1,0.023782119154930115,0.09685729999910109
+unknown/pilot02/5381c5fd316a472f.wav,pilot02,vi,Xin chào,XIN CHÀO,unknown,unknown,unknown,1,1,0.028893817216157913,0.08049450000180514
+unknown/pilot02/aa606c075ee143b0.wav,pilot02,vi,Mở cửa,MỞ CỬA,unknown,unknown,unknown,1,1,0.03888789936900139,0.08080669999981183
+turn_off/pilot02/a96ab77476504e3d.wav,pilot02,vi,Tắt đèn,TẮT ĐÈN,turn_off,turn_off,turn_off,1,1,0.025164436548948288,0.10883980000289739
+turn_off/pilot02/c6e39e517c0e4d88.wav,pilot02,vi,Tắt đèn đi,TẮT ĐÈN ĐI,turn_off,turn_off,turn_off,1,1,0.025325510650873184,0.12614250000115135
+silence/pilot02/31e864397d98407b.wav,pilot02,none,,Ừ,silence,unknown,silence,1,0,8.52119701448828e-05,0.10163330000068527
+silence/pilot02/a7a8bc5526cd459a.wav,pilot02,none,,Ừ,silence,unknown,silence,1,0,0.00018887207261286676,0.09668319999764208
+unknown/pilot02/f8e3e68bef524584.wav,pilot02,en,Do not turn off the light,NOROP THE LINE,unknown,unknown,unknown,1,0,0.05550039932131767,0.09657220000008238
+turn_off/pilot02/7d92372c0887401d.wav,pilot02,en,Turn the light off,HƠN THE LINE OF,turn_off,unknown,unknown,0,0,0.09944210201501846,0.08491030000004685
+turn_on/pilot02/96a8d3ce2eae4911.wav,pilot02,en,Turn the light on,HƠN THE LINE ON,turn_on,unknown,unknown,0,0,0.09692329168319702,0.08118409999951837

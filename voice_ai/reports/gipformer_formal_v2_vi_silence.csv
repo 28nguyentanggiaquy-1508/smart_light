@@ -1,0 +1,93 @@
+﻿path,session,language,reference,transcript,expected,raw_intent,predicted,correct,exact_transcript,rms,seconds
+silence/session01/c34324ef3f63495e.wav,session01,none,,Ừ,silence,unknown,silence,1,0,0.0001535544142825529,0.08693299999868032
+unknown/session01/e33ff6d2c71e4e63.wav,session01,vi,Mở cửa,MỞ CỬA,unknown,unknown,unknown,1,1,0.010048597119748592,0.08825169999909122
+turn_on/session01/dfc840d8946f47b5.wav,session01,vi,Cho đèn sáng,CHO ĐÈN SÁNG,turn_on,turn_on,turn_on,1,1,0.01407876517623663,0.08078419999947073
+turn_on/session01/35d9efa7462f4f37.wav,session01,vi,Bật đèn,BẬT ĐÈN,turn_on,turn_on,turn_on,1,1,0.011236949823796749,0.08909080000012182
+turn_off/session01/4a9dd23c9aa44373.wav,session01,vi,Tắt đèn,TẮT ĐÈN,turn_off,turn_off,turn_off,1,1,0.007426207885146141,0.07888130000355886
+unknown/session01/4a1fbf985f3c4ef8.wav,session01,vi,Xin chào,XIN CHÀO,unknown,unknown,unknown,1,1,0.008654302917420864,0.08264409999901545
+unknown/session01/1c93a6f2504149eb.wav,session01,vi,Đừng bật đèn,ĐỪNG BẬT ĐÈN,unknown,unknown,unknown,1,1,0.011107565835118294,0.08091200000126264
+turn_off/session01/617cfcdca08d4ba6.wav,session01,vi,Tắt đèn đi,TẮT ĐÈN ĐI,turn_off,turn_off,turn_off,1,1,0.008553222753107548,0.08485789999758708
+silence/session01/85af9809bcc3483e.wav,session01,none,,Ừ,silence,unknown,silence,1,0,0.0005115126259624958,0.07573739999861573
+turn_off/session01/8cd229e2d2d44c72.wav,session01,vi,Cho đèn tắt,CHO ĐÈN TẮT,turn_off,turn_off,turn_off,1,1,0.016627095639705658,0.07961580000119284
+turn_on/session01/94b22763764842ec.wav,session01,vi,Mở đèn,MỞ ĐÈN,turn_on,turn_on,turn_on,1,1,0.012897172011435032,0.08263660000011441
+silence/session01/76de691041704b05.wav,session01,none,,Ừ,silence,unknown,silence,1,0,8.794875611783937e-05,0.08481970000138972
+silence/session01/a6203dd862794efe.wav,session01,none,,Ừ,silence,unknown,silence,1,0,0.0001325553166680038,0.08259259999977075
+turn_on/session01/5a05f4f6d019435f.wav,session01,vi,Bật đèn giúp mình,BẬT ĐÈN GIÚP MÌNH,turn_on,turn_on,turn_on,1,1,0.00880912970751524,0.08094859999982873
+turn_off/session01/fe361d8147b94204.wav,session01,vi,Tắt đèn giúp mình,TẮT ĐÈN GIÚP MÌNH,turn_off,turn_off,turn_off,1,1,0.008414401672780514,0.07473010000103386
+turn_off/session01/f9339445dfb74b69.wav,session01,vi,Tắt đèn nhé,TẮT ĐÈN NHÉ,turn_off,turn_off,turn_off,1,1,0.009077801369130611,0.07798919999913778
+unknown/session01/4a4b0a3f6aad477f.wav,session01,vi,Mở cửa,MỞ CỬA,unknown,unknown,unknown,1,1,0.012528284452855587,0.08312659999864991
+turn_on/session01/825d9bd111554736.wav,session01,vi,Mở đèn lên,MỞ ĐÈN LÊN,turn_on,turn_on,turn_on,1,1,0.009837452322244644,0.08091109999804758
+turn_off/session01/943543477ebf4ab6.wav,session01,vi,Tắt đèn đi,TẮT ĐÈN ĐI,turn_off,turn_off,turn_off,1,1,0.007082353811711073,0.09179159999985131
+turn_on/session01/8feeaa6adb884b17.wav,session01,vi,Mở đèn,MỞ ĐÈN,turn_on,turn_on,turn_on,1,1,0.012063644826412201,0.08244190000186791
+silence/session01/dc61074c6cba43bf.wav,session01,none,,Ừ,silence,unknown,silence,1,0,9.230148862116039e-05,0.08546589999969001
+turn_on/session01/ea883da64afa4665.wav,session01,vi,Bật đèn lên,BẬT ĐÈN LÊN,turn_on,turn_on,turn_on,1,1,0.005755978636443615,0.08015480000176467
+turn_off/session01/71afd924300c4d28.wav,session01,vi,Tắt đèn,TẮT ĐÈN,turn_off,turn_off,turn_off,1,1,0.00709583330899477,0.08658490000016172
+turn_on/session01/cb972074c6594124.wav,session01,vi,Mở đèn lên,MỞ ĐÈN LÊN,turn_on,turn_on,turn_on,1,1,0.014132763259112835,0.08468840000205091
+turn_off/session01/5ba34c7c5ca543aa.wav,session01,vi,Tắt đèn nhé,TẮT ĐÈN NHÉ,turn_off,turn_off,turn_off,1,1,0.009241382591426373,0.09243810000043595
+silence/session01/ce368e6cfc71419f.wav,session01,none,,Ừ,silence,unknown,silence,1,0,6.899259460624307e-05,0.09517879999839352
+turn_off/session01/92c43d6d9671404a.wav,session01,vi,Tắt cái đèn,TẮT CÁI ĐÈN,turn_off,turn_off,turn_off,1,1,0.011451470665633678,0.08919210000021849
+silence/session01/318fe428133e48b4.wav,session01,none,,Ừ,silence,unknown,silence,1,0,9.537969890516251e-05,0.11097809999773744
+turn_on/session01/6752b48028d6460f.wav,session01,vi,Bật đèn giúp mình,BẬT ĐÈN GIÚP MÌNH,turn_on,turn_on,turn_on,1,1,0.007669083774089813,0.10080139999990934
+turn_off/session01/31ec9f7a6a604d3c.wav,session01,vi,Tắt đèn giúp mình,TẮT ĐÈN GIÚP MÌNH,turn_off,turn_off,turn_off,1,1,0.006632674019783735,0.08327389999976731
+unknown/session01/7785279691f246ab.wav,session01,vi,Đừng tắt đèn,ĐỪNG TẮT ĐÈN,unknown,unknown,unknown,1,1,0.009251922369003296,0.08450900000025285
+unknown/session01/d716cdb973e447f3.wav,session01,vi,Tắt quạt,TẮC QUẠT,unknown,unknown,unknown,1,0,0.00874568521976471,0.08329940000112401
+unknown/session01/db728f9e5bfa4b99.wav,session01,vi,Bật quạt,BẬT QUẠT,unknown,unknown,unknown,1,1,0.008149869740009308,0.08157009999922593
+unknown/session01/590570a9dd8b4672.wav,session01,vi,Tắt quạt,TẮT QUẠT,unknown,unknown,unknown,1,1,0.006714879535138607,0.07951169999796548
+silence/session01/51431406499e4085.wav,session01,none,,Ừ,silence,unknown,silence,1,0,0.00024093023966997862,0.08370920000015758
+silence/session01/7f6323f4b90f439f.wav,session01,none,,Ừ,silence,unknown,silence,1,0,0.0006499462760984898,0.07834000000002561
+unknown/session01/82b1c55e33cc44d6.wav,session01,vi,Xin chào,XIN CHÀO,unknown,unknown,unknown,1,1,0.009150072000920773,0.08076490000166814
+unknown/session01/b0ddcf2dde27414d.wav,session01,vi,Đừng bật đèn,ĐỪNG BẬT ĐÈN,unknown,unknown,unknown,1,1,0.008136157877743244,0.08662289999847417
+turn_on/session01/e6a0eaa0eaa34f6c.wav,session01,vi,Bật đèn lên,BẬT ĐÈN LÊN,turn_on,turn_on,turn_on,1,1,0.007732416037470102,0.080937200000335
+unknown/session01/4234728eead34580.wav,session01,vi,Đừng tắt đèn,ĐỪNG TẮT ĐÈN,unknown,unknown,unknown,1,1,0.0071945893578231335,0.078630100000737
+turn_off/session01/cc01d594448c4c6f.wav,session01,vi,Cho đèn tắt,CHO ĐÈN TẮT,turn_off,turn_off,turn_off,1,1,0.011912361718714237,0.07914829999936046
+unknown/session01/3b82c9c8945b4208.wav,session01,vi,Bật quạt,BẬT QUA,unknown,unknown,unknown,1,0,0.008851961232721806,0.08418540000275243
+silence/session01/bd5606ac52b34725.wav,session01,none,,Ừ,silence,unknown,silence,1,0,8.401137893088162e-05,0.09281779999946593
+turn_off/session01/78c5c3a18ac34d9e.wav,session01,vi,Tắt cái đèn,TẮT CÁI ĐÈN,turn_off,turn_off,turn_off,1,1,0.006816265173256397,0.09227249999821652
+turn_on/session01/287c1860121b45b3.wav,session01,vi,Cho đèn sáng,CHO ĐÈN SÁNG,turn_on,turn_on,turn_on,1,1,0.010978654958307743,0.07962109999789391
+turn_on/session01/12841b0433ab46f9.wav,session01,vi,Bật đèn,BẬT ĐÈN,turn_on,turn_on,turn_on,1,1,0.007787098176777363,0.09287159999803407
+turn_on/session02/089054a3d7de46b9.wav,session02,vi,Bật đèn giúp mình,BẬT ĐÈN GIÚP MÌNH,turn_on,turn_on,silence,0,1,0.004493409767746925,0.0918368000020564
+unknown/session02/715163cb9c1147fd.wav,session02,vi,Bật quạt,BẬT QUẠT,unknown,unknown,silence,0,1,0.003992077428847551,0.08311259999754839
+turn_on/session02/222caad9871e488e.wav,session02,vi,Mở đèn,MỞ ĐỀ,turn_on,unknown,unknown,0,0,0.006543322931975126,0.09119730000020354
+turn_off/session02/8a54b7f7dac94f2b.wav,session02,vi,Tắt đèn,TẮC ĐỀ,turn_off,unknown,silence,0,0,0.004290401004254818,0.09091389999957755
+silence/session02/3373c7129b7b4154.wav,session02,none,,Ừ,silence,unknown,silence,1,0,0.00018389832985121757,0.08377920000202721
+unknown/session02/38ad16340cde40d9.wav,session02,vi,Tắt quạt,TẮT QUẠT,unknown,unknown,silence,0,1,0.004322236869484186,0.0819699000021501
+unknown/session02/c29ab8c1a23649cd.wav,session02,vi,Bật quạt,BẬT QUẠT,unknown,unknown,silence,0,1,0.004086105618625879,0.077385199998389
+unknown/session02/0d268650afc4465d.wav,session02,vi,Đừng bật đèn,ĐỪNG BẬT ĐÈN,unknown,unknown,silence,0,1,0.004911935422569513,0.0803790999998455
+turn_on/session02/3f08ebe7ddc64ae3.wav,session02,vi,Mở đèn lên,MỞ ĐÈN LÊN,turn_on,turn_on,turn_on,1,1,0.007660989183932543,0.07833199999731733
+turn_off/session02/8376ad6204504b90.wav,session02,vi,Tắt đèn nhé,TẮT ĐÈN NHÉ,turn_off,turn_off,silence,0,1,0.004719737451523542,0.11305320000246866
+unknown/session02/a7f0e7dc9f1d4fc6.wav,session02,vi,Mở cửa,MỞ CỬA,unknown,unknown,unknown,1,1,0.006456841714680195,0.08463580000170623
+silence/session02/1a51f0b6ddf5451c.wav,session02,none,,Ừ,silence,unknown,silence,1,0,0.00013960286742076278,0.07896489999984624
+turn_on/session02/e970c73023f74f5c.wav,session02,vi,Mở đèn lên,MỞ ĐÈN LÊN,turn_on,turn_on,turn_on,1,1,0.007888395339250565,0.08256950000213692
+turn_off/session02/c21d9b2c44cd471e.wav,session02,vi,Tắt đèn giúp mình,TẮT ĐÈN GIÚP MÌNH,turn_off,turn_off,silence,0,1,0.004575625527650118,0.0776315999974031
+turn_on/session02/9572e5992c1544c2.wav,session02,vi,Mở đèn,MỞ ĐÈN,turn_on,turn_on,turn_on,1,1,0.0055963085032999516,0.08019409999906202
+turn_on/session02/5c75783cf05247f7.wav,session02,vi,Bật đèn giúp mình,BẬT ĐÈN GIÚP MÌNH,turn_on,turn_on,silence,0,1,0.004890858195722103,0.07894220000162022
+turn_on/session02/8b77652a75a84120.wav,session02,vi,Bật đèn,BẬT ĐÈN,turn_on,turn_on,turn_on,1,1,0.005053776782006025,0.08481769999707467
+turn_off/session02/0a0554249dab486e.wav,session02,vi,Tắt cái đèn,TẮT CÁI ĐÈN,turn_off,turn_off,turn_off,1,1,0.00545617938041687,0.08595830000194837
+turn_off/session02/78e950210fcd4bf2.wav,session02,vi,Cho đèn tắt,CHO ĐÈN TẮT,turn_off,turn_off,turn_off,1,1,0.008431635797023773,0.0808515000026091
+turn_on/session02/579f74e7ce934183.wav,session02,vi,Cho đèn sáng,CHO ĐÈN SÁNG,turn_on,turn_on,turn_on,1,1,0.008383503183722496,0.08506690000285744
+unknown/session02/e29da976f6514a9e.wav,session02,vi,Xin chào,XIN CHÀO,unknown,unknown,silence,0,1,0.0030645616352558136,0.09311439999873983
+unknown/session02/349e88449040472c.wav,session02,vi,Xin chào,XIN CHÀO,unknown,unknown,silence,0,1,0.0030287213157862425,0.08221599999887985
+unknown/session02/9d8e0b3850d74e69.wav,session02,vi,Tắt quạt,TẮT QUẠT,unknown,unknown,silence,0,1,0.0031168877612799406,0.07690480000019306
+turn_off/session02/ecfe9c5a2067449d.wav,session02,vi,Tắt đèn giúp mình,TẮT ĐÈN GIÚP MÌNH,turn_off,turn_off,silence,0,1,0.0035936180502176285,0.08307819999754429
+turn_off/session02/56eec938afdd4962.wav,session02,vi,Tắt đèn,TẮT ĐÈN,turn_off,turn_off,silence,0,1,0.0026336137671023607,0.09715050000158953
+turn_on/session02/b9b3ac58b68c47fa.wav,session02,vi,Cho đèn sáng,CHO ĐÈN SÁNG,turn_on,turn_on,silence,0,1,0.004445807542651892,0.08375320000050124
+turn_off/session02/578f9b8048924ba9.wav,session02,vi,Tắt đèn đi,TẮT ĐÈN ĐI,turn_off,turn_off,silence,0,1,0.004091895651072264,0.0847579000001133
+silence/session02/1f2d98de349d43ea.wav,session02,none,,Ừ,silence,unknown,silence,1,0,0.00012817542301490903,0.08126700000138953
+turn_off/session02/b00cb8b8d8db4132.wav,session02,vi,Tắt đèn nhé,TẮT ĐÈN NHÉ,turn_off,turn_off,silence,0,1,0.00421355152502656,0.09320020000086515
+turn_on/session02/39f0e6ba2e7148a9.wav,session02,vi,Bật đèn,BẬT ĐÈN,turn_on,turn_on,silence,0,1,0.0036834608763456345,0.08083030000125291
+turn_off/session02/bac64f6ab11548a8.wav,session02,vi,Cho đèn tắt,CHO ĐÈN TẮT,turn_off,turn_off,turn_off,1,1,0.005948676727712154,0.08089230000041425
+unknown/session02/2ee6154f93984859.wav,session02,vi,Mở cửa,MỞ CỬA,unknown,unknown,silence,0,1,0.00440860353410244,0.08100689999992028
+silence/session02/c293c075584a4ff6.wav,session02,none,,Ừ,silence,unknown,silence,1,0,0.00013176858192309737,0.08884880000186968
+turn_off/session02/70d9e43307c04a2d.wav,session02,vi,Tắt cái đèn,TẮT CÁI ĐÈN,turn_off,turn_off,silence,0,1,0.0035051051527261734,0.08428909999929601
+silence/session02/9094b0539bb04500.wav,session02,none,,Ừ,silence,unknown,silence,1,0,0.00011197601997992024,0.08060159999877214
+silence/session02/94d4627a8ab34c4c.wav,session02,none,,Ừ,silence,unknown,silence,1,0,0.00010862484487006441,0.07793029999811552
+turn_on/session02/b4933b2ebeec408e.wav,session02,vi,Bật đèn lên,BẬT ĐÈN LÊN,turn_on,turn_on,silence,0,1,0.004368587397038937,0.07780429999911576
+turn_on/session02/b678876bd4754656.wav,session02,vi,Bật đèn lên,BẬT ĐÈN LÊN,turn_on,turn_on,turn_on,1,1,0.005041835363954306,0.08246890000009444
+silence/session02/25439f2bed8d4d05.wav,session02,none,,Ừ,silence,unknown,silence,1,0,0.00011694336717482656,0.09871000000202912
+silence/session02/ae56920d1f974ff3.wav,session02,none,,Ừ,silence,unknown,silence,1,0,0.00012025484465993941,0.0900803000004089
+silence/session02/3e5f112b232f4060.wav,session02,none,,Ừ,silence,unknown,silence,1,0,0.00012168532703071833,0.09087899999940419
+unknown/session02/a088d3daa9ad4d31.wav,session02,vi,Đừng bật đèn,ĐỪNG BẬT ĐÈN,unknown,unknown,silence,0,1,0.004142830614000559,0.08100179999746615
+turn_off/session02/8c4a938d306f47a8.wav,session02,vi,Tắt đèn đi,TẮT ĐÈN ĐI,turn_off,turn_off,silence,0,1,0.004750297870486975,0.08722219999981462
+unknown/session02/9c23714b8a71475d.wav,session02,vi,Đừng tắt đèn,ĐỪNG TẮT ĐÈN,unknown,unknown,silence,0,1,0.004810540471225977,0.08549459999994724
+unknown/session02/77a0586723a0415a.wav,session02,vi,Đừng tắt đèn,ĐỪNG TẮT ĐÈN,unknown,unknown,silence,0,1,0.004826618358492851,0.09377160000076401
+silence/session02/e09f86d4924f4e23.wav,session02,none,,Ừ,silence,unknown,silence,1,0,0.00013053632574155927,0.08441110000057961

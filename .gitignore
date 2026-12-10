@@ -1,0 +1,81 @@
+firmware-esp32c3/main/wifi_config.h
+firmware-esp32c3/main/mqtt_config.h
+firmware-esp32c3/build/
+firmware-esp32c3/main/provisioning_config.h
+backup_firmware_*/
+broker_discovery/.venv/
+broker_discovery/__pycache__/
+# Flutter
+**/build/
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.gradle/
+**/.pub-cache/
+**/local.properties
+
+# Python and Voice AI
+**/.venv/
+**/.venv_*/
+**/venv/
+**/__pycache__/
+**/.pytest_cache/
+*.pyc
+*.wav
+*.mp3
+*.m4a
+*.flac
+
+# ESP32-C3
+**/managed_components/
+**/sdkconfig.old
+**/sdkconfig
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+**/key.properties
+**/password_file
+**/passwd
+**/ngrok.yml
+
+# Mosquitto runtime
+mosquitto/data/
+mosquitto/log/
+mosquitto/config/dynamic-security.json
+
+# IDE and temporary files
+.qodo/
+.idea/
+*.log
+*.zip
+*.rar
+*.7z
+.DS_Store
+Thumbs.db
+# Voice AI - Local models and training artifacts
+/voice_ai/models/
+/voice_ai/exports/
+/voice_ai/runs/
+/voice_ai/features/
+
+# Flutter Voice AI model binaries
+/smart_light_app/assets/voice/**/*.onnx
+
+# Model weights
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+
+# Personal voice recordings
+*.wav
+*.mp3
+*.m4a
+*.flac

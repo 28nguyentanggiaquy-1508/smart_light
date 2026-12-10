@@ -1,0 +1,13 @@
+{
+  "root": "C:\\IOT\\Exercise202\\voice_ai",
+  "moved": [
+    {
+      "path": "extract_whisper_features.py",
+      "bytes": 9132
+    },
+    {
+      "path": "__pycache__",
+      "bytes": 91919
+    }
+  ]
+}

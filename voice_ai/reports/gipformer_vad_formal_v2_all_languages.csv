@@ -1,0 +1,141 @@
+﻿path,session,language,reference,expected,transcript,rms,raw_intent,legacy_predicted,vad_has_speech,vad_speech_seconds,vad_segments,vad_predicted,vad_seconds,asr_seconds
+turn_off/session01/d54a46019345498d.wav,session01,en,Lights off,turn_off,LIKE OF,0.008379979990422726,unknown,unknown,1,0.96,1,unknown,0.017857499999081483,0.08424830000149086
+silence/session01/c34324ef3f63495e.wav,session01,none,,silence,Ừ,0.0001535544142825529,unknown,silence,0,0.0,0,silence,0.022988400000031106,0.08168400000067777
+unknown/session01/e33ff6d2c71e4e63.wav,session01,vi,Mở cửa,unknown,MỞ CỬA,0.010048597119748592,unknown,unknown,1,1.024,1,unknown,0.019247899999754736,0.07709360000080778
+turn_on/session01/dfc840d8946f47b5.wav,session01,vi,Cho đèn sáng,turn_on,CHO ĐÈN SÁNG,0.01407876517623663,turn_on,turn_on,1,0.992,1,turn_on,0.01894700000048033,0.07780210000055376
+turn_on/session01/35d9efa7462f4f37.wav,session01,vi,Bật đèn,turn_on,BẬT ĐÈN,0.011236949823796749,turn_on,turn_on,0,0.0,0,silence,0.020212899999023648,0.08406019999893033
+turn_on/session01/b3479400c93840f3.wav,session01,en,Lights on,turn_on,LIKE ON,0.023627450689673424,unknown,unknown,1,1.056,1,unknown,0.021176100002776366,0.09516029999940656
+turn_off/session01/4a9dd23c9aa44373.wav,session01,vi,Tắt đèn,turn_off,TẮT ĐÈN,0.007426207885146141,turn_off,turn_off,1,0.448,1,turn_off,0.025152299996989314,0.0831754999999248
+unknown/session01/4a1fbf985f3c4ef8.wav,session01,vi,Xin chào,unknown,XIN CHÀO,0.008654302917420864,unknown,unknown,1,0.736,1,unknown,0.019591299998864997,0.0760889999983192
+turn_on/session01/4bb8ba0abb0643b3.wav,session01,en,Switch on the light,turn_on,SWIT ON THE LINE,0.013845949433743954,unknown,unknown,1,1.344,1,unknown,0.020920099999784725,0.0771932999996352
+unknown/session01/1c93a6f2504149eb.wav,session01,vi,Đừng bật đèn,unknown,ĐỪNG BẬT ĐÈN,0.011107565835118294,unknown,unknown,1,0.96,1,unknown,0.019940999998652842,0.09198490000198944
+turn_off/session01/617cfcdca08d4ba6.wav,session01,vi,Tắt đèn đi,turn_off,TẮT ĐÈN ĐI,0.008553222753107548,turn_off,turn_off,1,0.672,1,turn_off,0.02419019999797456,0.08949790000042412
+silence/session01/85af9809bcc3483e.wav,session01,none,,silence,Ừ,0.0005115126259624958,unknown,silence,0,0.0,0,silence,0.021063699998194352,0.08480659999986528
+turn_on/session01/354ec24ef3ae4a9a.wav,session01,en,Turn on the light,turn_on,THƠ NON DELI,0.017738452181220055,unknown,unknown,1,1.056,1,unknown,0.021299200001521967,0.08793099999820697
+turn_off/session01/8cd229e2d2d44c72.wav,session01,vi,Cho đèn tắt,turn_off,CHO ĐÈN TẮT,0.016627095639705658,turn_off,turn_off,1,0.768,1,turn_off,0.022632699998212047,0.07746350000161328
+turn_off/session01/7671d07c89f94b10.wav,session01,en,Turn the light off,turn_off,TON DELINE OF,0.014531583525240421,unknown,unknown,1,1.024,1,unknown,0.020860100001300452,0.08093000000008033
+turn_on/session01/94b22763764842ec.wav,session01,vi,Mở đèn,turn_on,MỞ ĐÈN,0.012897172011435032,turn_on,turn_on,1,0.704,1,turn_on,0.021590799999103183,0.07871440000235452
+silence/session01/76de691041704b05.wav,session01,none,,silence,Ừ,8.794875611783937e-05,unknown,silence,0,0.0,0,silence,0.024280199999338947,0.08058600000003935
+silence/session01/a6203dd862794efe.wav,session01,none,,silence,Ừ,0.0001325553166680038,unknown,silence,0,0.0,0,silence,0.019841299999825424,0.20060609999927692
+turn_on/session01/5a05f4f6d019435f.wav,session01,vi,Bật đèn giúp mình,turn_on,BẬT ĐÈN GIÚP MÌNH,0.00880912970751524,turn_on,turn_on,1,1.088,1,turn_on,0.1404593000006571,0.49185550000038347
+turn_off/session01/fe361d8147b94204.wav,session01,vi,Tắt đèn giúp mình,turn_off,TẮT ĐÈN GIÚP MÌNH,0.008414401672780514,turn_off,turn_off,1,0.928,1,turn_off,0.1511596999989706,0.5830165999977908
+unknown/session01/7929becbaec84e9c.wav,session01,en,Open the door,unknown,OPEN THE DO,0.013180878944694996,unknown,unknown,1,0.992,1,unknown,0.17448859999785782,0.6123010000010254
+unknown/session01/29e1efb4fa8e40a2.wav,session01,en,Do not turn on the light,unknown,DO NO NOT TO NON D LIVE,0.020429305732250214,unknown,unknown,1,1.568,1,unknown,0.134941100001015,0.5735305999987759
+turn_off/session01/f9339445dfb74b69.wav,session01,vi,Tắt đèn nhé,turn_off,TẮT ĐÈN NHÉ,0.009077801369130611,turn_off,turn_off,1,0.992,1,turn_off,0.1392094000002544,0.649049699997704
+unknown/session01/4a4b0a3f6aad477f.wav,session01,vi,Mở cửa,unknown,MỞ CỬA,0.012528284452855587,unknown,unknown,1,0.928,1,unknown,0.1500594999997702,0.5637711000017589
+turn_off/session01/21dc8425b5fd4da8.wav,session01,en,Switch off the light,turn_off,SWITH OF THE LINE,0.01412245538085699,unknown,unknown,1,1.376,1,unknown,0.14913130000059027,0.6448768000009295
+turn_on/session01/825d9bd111554736.wav,session01,vi,Mở đèn lên,turn_on,MỞ ĐÈN LÊN,0.009837452322244644,turn_on,turn_on,1,0.832,1,turn_on,0.1536484999996901,0.8047159999987343
+turn_off/session01/943543477ebf4ab6.wav,session01,vi,Tắt đèn đi,turn_off,TẮT ĐÈN ĐI,0.007082353811711073,turn_off,turn_off,1,0.64,1,turn_off,0.19392990000051213,0.5562489000003552
+turn_off/session01/20beb4df65114f7c.wav,session01,en,Switch off the light,turn_off,SWITH OF THE LINE,0.009431149810552597,unknown,unknown,1,1.376,1,unknown,0.13714190000246163,0.568529000000126
+turn_on/session01/8feeaa6adb884b17.wav,session01,vi,Mở đèn,turn_on,MỞ ĐÈN,0.012063644826412201,turn_on,turn_on,1,0.768,1,turn_on,0.13514669999858597,0.5850945999991382
+silence/session01/dc61074c6cba43bf.wav,session01,none,,silence,Ừ,9.230148862116039e-05,unknown,silence,0,0.0,0,silence,0.13849779999873135,0.5975484999980836
+turn_on/session01/ea883da64afa4665.wav,session01,vi,Bật đèn lên,turn_on,BẬT ĐÈN LÊN,0.005755978636443615,turn_on,turn_on,1,0.832,1,turn_on,0.14014850000239676,0.5829936999980418
+unknown/session01/339acb26b1044b72.wav,session01,en,Do not turn on the light,unknown,DO NOT TER NONON DELINE,0.013563706539571285,unknown,unknown,1,1.472,1,unknown,0.14330279999921913,0.898084899999958
+turn_off/session01/71afd924300c4d28.wav,session01,vi,Tắt đèn,turn_off,TẮT ĐÈN,0.00709583330899477,turn_off,turn_off,1,0.448,1,turn_off,0.17912259999866365,0.5619260999992548
+turn_on/session01/a19301b63e224a29.wav,session01,en,Turn on the light,turn_on,THAN ON DELINE,0.01597319357097149,unknown,unknown,1,0.96,1,unknown,0.13200879999931203,0.58525059999738
+turn_on/session01/cb972074c6594124.wav,session01,vi,Mở đèn lên,turn_on,MỞ ĐÈN LÊN,0.014132763259112835,turn_on,turn_on,1,0.864,1,turn_on,0.14996220000102767,0.5493043000024045
+turn_on/session01/d54053a842784302.wav,session01,en,Lights on,turn_on,LIKE ON,0.01702926494181156,unknown,unknown,1,1.024,1,unknown,0.13482940000176313,0.5539792999989004
+unknown/session01/7ba0db1fda224a56.wav,session01,en,Do not turn off the light,unknown,DO NO NOTON OF THE LINE,0.019270246848464012,unknown,unknown,1,1.856,1,unknown,0.15766120000262163,0.6290786000026856
+turn_off/session01/5ba34c7c5ca543aa.wav,session01,vi,Tắt đèn nhé,turn_off,TẮT ĐÈN NHÉ,0.009241382591426373,turn_off,turn_off,1,0.928,1,turn_off,0.18053810000128578,0.7383913000012399
+turn_on/session01/d7451862eaea4bcb.wav,session01,en,Switch on the light,turn_on,SWITH ON THE LINE,0.015216696076095104,unknown,unknown,1,1.184,1,unknown,0.1421163000013621,0.7239989000008791
+silence/session01/ce368e6cfc71419f.wav,session01,none,,silence,Ừ,6.899259460624307e-05,unknown,silence,0,0.0,0,silence,0.14009050000095158,0.6015741000010166
+turn_off/session01/92c43d6d9671404a.wav,session01,vi,Tắt cái đèn,turn_off,TẮT CÁI ĐÈN,0.011451470665633678,turn_off,turn_off,1,0.544,1,turn_off,0.13472180000098888,0.5613477000006242
+silence/session01/318fe428133e48b4.wav,session01,none,,silence,Ừ,9.537969890516251e-05,unknown,silence,0,0.0,0,silence,0.2216073999989021,0.6037606000027154
+turn_on/session01/6752b48028d6460f.wav,session01,vi,Bật đèn giúp mình,turn_on,BẬT ĐÈN GIÚP MÌNH,0.007669083774089813,turn_on,turn_on,1,1.056,1,turn_on,0.129707199997938,0.6926042000013695
+turn_off/session01/31ec9f7a6a604d3c.wav,session01,vi,Tắt đèn giúp mình,turn_off,TẮT ĐÈN GIÚP MÌNH,0.006632674019783735,turn_off,turn_off,1,0.928,1,turn_off,0.14186039999913191,0.5938706999986607
+unknown/session01/7785279691f246ab.wav,session01,vi,Đừng tắt đèn,unknown,ĐỪNG TẮT ĐÈN,0.009251922369003296,unknown,unknown,1,0.96,1,unknown,0.13659629999892786,0.5527078000013717
+turn_off/session01/0e360105af304e57.wav,session01,en,Turn off the light,turn_off,THEO NOB THE LINE,0.016288068145513535,unknown,unknown,1,1.216,1,unknown,0.21027439999670605,0.6552897000001394
+unknown/session01/d716cdb973e447f3.wav,session01,vi,Tắt quạt,unknown,TẮC QUẠT,0.00874568521976471,unknown,unknown,0,0.0,0,silence,0.13483279999854858,0.6833372000000963
+unknown/session01/cfd0b02e1dc346ed.wav,session01,en,Hello,unknown,HELLO,0.007827945984899998,unknown,unknown,1,0.576,1,unknown,0.13773970000329427,0.56700070000079
+turn_on/session01/50d6a1eca29e4caa.wav,session01,en,Turn the light on,turn_on,TOON DE LINE ON,0.015112387016415596,unknown,unknown,1,1.024,1,unknown,0.16921210000145948,0.7212606000030064
+unknown/session01/db728f9e5bfa4b99.wav,session01,vi,Bật quạt,unknown,BẬT QUẠT,0.008149869740009308,unknown,unknown,0,0.0,0,silence,0.13036790000114706,0.6064833999989787
+unknown/session01/590570a9dd8b4672.wav,session01,vi,Tắt quạt,unknown,TẮT QUẠT,0.006714879535138607,unknown,unknown,0,0.0,0,silence,0.14704659999915748,0.7049796000028437
+silence/session01/51431406499e4085.wav,session01,none,,silence,Ừ,0.00024093023966997862,unknown,silence,0,0.0,0,silence,0.14399200000116252,0.6728260000018054
+silence/session01/7f6323f4b90f439f.wav,session01,none,,silence,Ừ,0.0006499462760984898,unknown,silence,0,0.0,0,silence,0.1982086000025447,0.5867751000005228
+unknown/session01/82b1c55e33cc44d6.wav,session01,vi,Xin chào,unknown,XIN CHÀO,0.009150072000920773,unknown,unknown,1,0.64,1,unknown,0.1816651000008278,0.6957426999979361
+unknown/session01/b0ddcf2dde27414d.wav,session01,vi,Đừng bật đèn,unknown,ĐỪNG BẬT ĐÈN,0.008136157877743244,unknown,unknown,1,0.704,1,unknown,0.12900989999980084,0.5741845999982615
+unknown/session01/6c2373e33efa4352.wav,session01,en,Open the door,unknown,OPEN THE DO ĐÓ,0.010988222435116768,unknown,unknown,1,1.056,1,unknown,0.22396690000095987,0.547322800000984
+turn_on/session01/e6a0eaa0eaa34f6c.wav,session01,vi,Bật đèn lên,turn_on,BẬT ĐÈN LÊN,0.007732416037470102,turn_on,turn_on,1,0.544,1,turn_on,0.15370960000291234,0.5058453000019654
+unknown/session01/4234728eead34580.wav,session01,vi,Đừng tắt đèn,unknown,ĐỪNG TẮT ĐÈN,0.0071945893578231335,unknown,unknown,1,0.832,1,unknown,0.09913659999801894,0.5796173999988241
+turn_on/session01/c9a0680084a242e5.wav,session01,en,Turn the light on,turn_on,TON DE LIKE ON,0.013379397802054882,unknown,unknown,1,1.056,1,unknown,0.13470479999887175,0.5577685999996902
+turn_off/session01/cc01d594448c4c6f.wav,session01,vi,Cho đèn tắt,turn_off,CHO ĐÈN TẮT,0.011912361718714237,turn_off,turn_off,1,0.736,1,turn_off,0.21862770000007004,0.7213671999998041
+unknown/session01/3b82c9c8945b4208.wav,session01,vi,Bật quạt,unknown,BẬT QUA,0.008851961232721806,unknown,unknown,1,0.384,1,unknown,0.15696179999940796,0.732269100000849
+silence/session01/bd5606ac52b34725.wav,session01,none,,silence,Ừ,8.401137893088162e-05,unknown,silence,0,0.0,0,silence,0.22388059999866528,0.7640441000003193
+turn_off/session01/a359453a832c4a9a.wav,session01,en,Turn off the light,turn_off,THAN OF THE LINE,0.01579509675502777,unknown,unknown,1,1.024,1,unknown,0.15797250000105123,0.7470059000006586
+unknown/session01/ff2baa0165424942.wav,session01,en,Hello,unknown,HELLO,0.009493128396570683,unknown,unknown,1,0.48,1,unknown,0.16718459999901825,0.7707769000007829
+turn_off/session01/1f0de85d539e4167.wav,session01,en,Lights off,turn_off,LIKE OF,0.013857577927410603,unknown,unknown,1,0.928,1,unknown,0.1701361999985238,0.8157836999998835
+turn_off/session01/78c5c3a18ac34d9e.wav,session01,vi,Tắt cái đèn,turn_off,TẮT CÁI ĐÈN,0.006816265173256397,turn_off,turn_off,1,0.608,1,turn_off,0.0971728999975312,0.1408114999976533
+turn_on/session01/287c1860121b45b3.wav,session01,vi,Cho đèn sáng,turn_on,CHO ĐÈN SÁNG,0.010978654958307743,turn_on,turn_on,1,0.96,1,turn_on,0.027968599999439903,0.10978289999911794
+turn_off/session01/feea226b62cd454b.wav,session01,en,Turn the light off,turn_off,TOON DE LIKE OF,0.012860973365604877,unknown,unknown,1,0.992,1,unknown,0.022098899997217814,0.09041050000087125
+turn_on/session01/12841b0433ab46f9.wav,session01,vi,Bật đèn,turn_on,BẬT ĐÈN,0.007787098176777363,turn_on,turn_on,1,0.416,1,turn_on,0.024955100001534447,0.09139460000005784
+unknown/session01/f22452bf75184ce2.wav,session01,en,Do not turn off the light,unknown,DO NO NOT TOOLF THE LINE,0.018104488030076027,unknown,unknown,1,1.632,1,unknown,0.02259789999880013,0.09783449999667937
+turn_on/session02/089054a3d7de46b9.wav,session02,vi,Bật đèn giúp mình,turn_on,BẬT ĐÈN GIÚP MÌNH,0.004493409767746925,turn_on,silence,1,0.832,1,turn_on,0.02033060000030673,0.09343000000080792
+unknown/session02/715163cb9c1147fd.wav,session02,vi,Bật quạt,unknown,BẬT QUẠT,0.003992077428847551,unknown,silence,0,0.0,0,silence,0.026881300000241026,0.12487680000049295
+turn_on/session02/222caad9871e488e.wav,session02,vi,Mở đèn,turn_on,MỞ ĐỀ,0.006543322931975126,unknown,unknown,1,0.576,1,unknown,0.039709799999400275,0.10457370000222
+turn_on/session02/66980a2130174e90.wav,session02,en,Switch on the light,turn_on,SWITH ON THE LINE,0.006899735890328884,unknown,unknown,1,0.736,1,unknown,0.029006499997194624,0.10277850000056787
+turn_off/session02/8a54b7f7dac94f2b.wav,session02,vi,Tắt đèn,turn_off,TẮC ĐỀ,0.004290401004254818,unknown,silence,0,0.0,0,silence,0.028561200000694953,0.08719009999913396
+silence/session02/3373c7129b7b4154.wav,session02,none,,silence,Ừ,0.00018389832985121757,unknown,silence,0,0.0,0,silence,0.02110539999921457,0.09111539999867091
+unknown/session02/38ad16340cde40d9.wav,session02,vi,Tắt quạt,unknown,TẮT QUẠT,0.004322236869484186,unknown,silence,0,0.0,0,silence,0.020165699999779463,0.08178380000026664
+unknown/session02/c29ab8c1a23649cd.wav,session02,vi,Bật quạt,unknown,BẬT QUẠT,0.004086105618625879,unknown,silence,0,0.0,0,silence,0.019162700002198108,0.08443469999838271
+unknown/session02/6a872a15f5f84707.wav,session02,en,Do not turn off the light,unknown,DO NO NOT TO NOV THE LINE,0.009825062938034534,unknown,unknown,1,1.024,1,unknown,0.020576700000674464,0.07950999999957276
+turn_off/session02/76880ac47e0940a6.wav,session02,en,Turn the light off,turn_off,TOOLY OF,0.00897170975804329,unknown,unknown,1,1.024,1,unknown,0.019415500002651243,0.07956779999949504
+unknown/session02/0d268650afc4465d.wav,session02,vi,Đừng bật đèn,unknown,ĐỪNG BẬT ĐÈN,0.004911935422569513,unknown,silence,1,0.832,1,unknown,0.02080049999858602,0.08521920000202954
+turn_on/session02/5a22b225404a4949.wav,session02,en,Turn on the light,turn_on,THEO NONON DELINE,0.008289854973554611,unknown,unknown,1,0.96,1,unknown,0.02135410000119009,0.08930749999854015
+turn_off/session02/dda5bcddbace4000.wav,session02,en,Turn off the light,turn_off,TOOLF THE LINE,0.007776258513331413,unknown,unknown,1,1.088,1,unknown,0.019965999999840278,0.08753970000179834
+unknown/session02/d4f7dc44da324223.wav,session02,en,Do not turn on the light,unknown,DO NOT TO NON DELINE,0.009695777669548988,unknown,unknown,1,1.376,1,unknown,0.020494899999903282,0.08013330000176211
+turn_on/session02/3f08ebe7ddc64ae3.wav,session02,vi,Mở đèn lên,turn_on,MỞ ĐÈN LÊN,0.007660989183932543,turn_on,turn_on,1,0.704,1,turn_on,0.022446400002081646,0.08764979999978095
+turn_off/session02/8376ad6204504b90.wav,session02,vi,Tắt đèn nhé,turn_off,TẮT ĐÈN NHÉ,0.004719737451523542,turn_off,silence,1,0.672,1,turn_off,0.021212399999058107,0.08763200000248617
+turn_on/session02/1b633795b4fe4131.wav,session02,en,Lights on,turn_on,LIKE ON,0.011035791598260403,unknown,unknown,1,0.96,1,unknown,0.01979669999855105,0.08166269999856013
+turn_on/session02/634fd1a5fafb4973.wav,session02,en,Switch on the light,turn_on,SWITH ON THE LINE,0.010306269861757755,unknown,unknown,1,1.248,1,unknown,0.020731599997816375,0.08834790000037174
+unknown/session02/a7f0e7dc9f1d4fc6.wav,session02,vi,Mở cửa,unknown,MỞ CỬA,0.006456841714680195,unknown,unknown,1,0.672,1,unknown,0.02960009999878821,0.11982539999735309
+silence/session02/1a51f0b6ddf5451c.wav,session02,none,,silence,Ừ,0.00013960286742076278,unknown,silence,0,0.0,0,silence,0.02790880000247853,0.09386929999891436
+turn_on/session02/e970c73023f74f5c.wav,session02,vi,Mở đèn lên,turn_on,MỞ ĐÈN LÊN,0.007888395339250565,turn_on,turn_on,1,0.768,1,turn_on,0.02060449999771663,0.09117410000180826
+turn_off/session02/c21d9b2c44cd471e.wav,session02,vi,Tắt đèn giúp mình,turn_off,TẮT ĐÈN GIÚP MÌNH,0.004575625527650118,turn_off,silence,1,0.768,1,turn_off,0.020304999998188578,0.07970700000078068
+turn_on/session02/9572e5992c1544c2.wav,session02,vi,Mở đèn,turn_on,MỞ ĐÈN,0.0055963085032999516,turn_on,turn_on,1,0.64,1,turn_on,0.019285399997897912,0.07675670000026003
+turn_on/session02/5c75783cf05247f7.wav,session02,vi,Bật đèn giúp mình,turn_on,BẬT ĐÈN GIÚP MÌNH,0.004890858195722103,turn_on,silence,1,0.704,1,turn_on,0.020160399999440415,0.08659619999889401
+turn_off/session02/399a78ad8e1643ea.wav,session02,en,Turn off the light,turn_off,THEO OF THE LINE,0.007874646224081516,unknown,unknown,1,1.088,1,unknown,0.019713499998033512,0.08309699999881559
+turn_on/session02/8b77652a75a84120.wav,session02,vi,Bật đèn,turn_on,BẬT ĐÈN,0.005053776782006025,turn_on,turn_on,1,0.416,1,turn_on,0.019205499997042352,0.0845112999995763
+turn_off/session02/0a0554249dab486e.wav,session02,vi,Tắt cái đèn,turn_off,TẮT CÁI ĐÈN,0.00545617938041687,turn_off,turn_off,1,0.512,1,turn_off,0.021802100000059,0.08496809999996913
+turn_off/session02/78e950210fcd4bf2.wav,session02,vi,Cho đèn tắt,turn_off,CHO ĐÈN TẮT,0.008431635797023773,turn_off,turn_off,1,0.672,1,turn_off,0.01943350000146893,0.08417220000046655
+turn_on/session02/579f74e7ce934183.wav,session02,vi,Cho đèn sáng,turn_on,CHO ĐÈN SÁNG,0.008383503183722496,turn_on,turn_on,1,0.864,1,turn_on,0.01977160000024014,0.07633749999877182
+unknown/session02/e29da976f6514a9e.wav,session02,vi,Xin chào,unknown,XIN CHÀO,0.0030645616352558136,unknown,silence,1,0.64,1,unknown,0.019260400000348454,0.08732819999931962
+unknown/session02/349e88449040472c.wav,session02,vi,Xin chào,unknown,XIN CHÀO,0.0030287213157862425,unknown,silence,1,0.672,1,unknown,0.020235300002241274,0.07874719999745139
+turn_on/session02/dc9cf7e46d604bc2.wav,session02,en,Turn on the light,turn_on,THAN ON THE LINE,0.008108272217214108,unknown,unknown,1,1.056,1,unknown,0.019815199997538002,0.08120140000028186
+unknown/session02/9d8e0b3850d74e69.wav,session02,vi,Tắt quạt,unknown,TẮT QUẠT,0.0031168877612799406,unknown,silence,0,0.0,0,silence,0.018853199999284698,0.0816097000024456
+turn_off/session02/ecfe9c5a2067449d.wav,session02,vi,Tắt đèn giúp mình,turn_off,TẮT ĐÈN GIÚP MÌNH,0.0035936180502176285,turn_off,silence,1,0.896,1,turn_off,0.022995300001639407,0.0764980000021751
+turn_off/session02/56eec938afdd4962.wav,session02,vi,Tắt đèn,turn_off,TẮT ĐÈN,0.0026336137671023607,turn_off,silence,1,0.352,1,turn_off,0.019429600000876235,0.09815099999832455
+turn_on/session02/b9b3ac58b68c47fa.wav,session02,vi,Cho đèn sáng,turn_on,CHO ĐÈN SÁNG,0.004445807542651892,turn_on,silence,1,0.768,1,turn_on,0.022240100002818508,0.07949549999830197
+unknown/session02/ceb0aa914fe54ded.wav,session02,en,Hello,unknown,HELLO,0.003736493643373251,unknown,silence,0,0.0,0,silence,0.01825989999997546,0.09861699999964912
+turn_off/session02/6b0ab1044e6745af.wav,session02,en,Switch off the light,turn_off,SWITH OF THE LINE,0.005116288550198078,unknown,unknown,1,1.056,1,unknown,0.019956899999669986,0.08490660000097705
+turn_off/session02/578f9b8048924ba9.wav,session02,vi,Tắt đèn đi,turn_off,TẮT ĐÈN ĐI,0.004091895651072264,turn_off,silence,1,0.512,1,turn_off,0.020212999999785097,0.08053529999961029
+turn_on/session02/a551ca49ee1c4776.wav,session02,en,Lights on,turn_on,LIKE ON,0.006771143525838852,unknown,unknown,1,0.8,1,unknown,0.0179234000024735,0.07860449999861885
+silence/session02/1f2d98de349d43ea.wav,session02,none,,silence,Ừ,0.00012817542301490903,unknown,silence,0,0.0,0,silence,0.01911599999948521,0.09252850000120816
+turn_off/session02/d00ae8cd48c24165.wav,session02,en,Lights off,turn_off,LIKE OF,0.008645301684737206,unknown,unknown,1,0.832,1,unknown,0.020927800000208663,0.08145599999988917
+turn_off/session02/b00cb8b8d8db4132.wav,session02,vi,Tắt đèn nhé,turn_off,TẮT ĐÈN NHÉ,0.00421355152502656,turn_off,silence,1,0.64,1,turn_off,0.021393999999418156,0.08818820000306005
+unknown/session02/11e8bde209fa495b.wav,session02,en,Open the door,unknown,OPEN THE ĐO,0.00750079657882452,unknown,unknown,1,0.896,1,unknown,0.01949090000198339,0.08209359999818844
+turn_on/session02/39f0e6ba2e7148a9.wav,session02,vi,Bật đèn,turn_on,BẬT ĐÈN,0.0036834608763456345,turn_on,silence,1,0.384,1,turn_on,0.021338200000172947,0.07805740000185324
+turn_off/session02/bac64f6ab11548a8.wav,session02,vi,Cho đèn tắt,turn_off,CHO ĐÈN TẮT,0.005948676727712154,turn_off,turn_off,1,0.64,1,turn_off,0.02604290000090259,0.07953709999856073
+unknown/session02/2ee6154f93984859.wav,session02,vi,Mở cửa,unknown,MỞ CỬA,0.00440860353410244,unknown,silence,1,0.576,1,unknown,0.01992179999797372,0.08002780000242637
+silence/session02/c293c075584a4ff6.wav,session02,none,,silence,Ừ,0.00013176858192309737,unknown,silence,0,0.0,0,silence,0.020086199998331722,0.08104780000212486
+turn_on/session02/bd0438e33c654c60.wav,session02,en,Turn the light on,turn_on,TOONDER LION,0.00835542380809784,unknown,unknown,1,0.896,1,unknown,0.020273800000722986,0.08037880000119912
+unknown/session02/2fdf6635b1b44aa2.wav,session02,en,Open the door,unknown,OPEN THE ĐÓ,0.008967735804617405,unknown,unknown,1,0.864,1,unknown,0.021166399998037377,0.09494230000200332
+turn_off/session02/70d9e43307c04a2d.wav,session02,vi,Tắt cái đèn,turn_off,TẮT CÁI ĐÈN,0.0035051051527261734,turn_off,silence,1,0.544,1,turn_off,0.020054200002050493,0.08303019999948447
+silence/session02/9094b0539bb04500.wav,session02,none,,silence,Ừ,0.00011197601997992024,unknown,silence,0,0.0,0,silence,0.02020979999724659,0.0816369999993185
+unknown/session02/36078add4ac14bad.wav,session02,en,Do not turn on the light,unknown,DO NONOTON ON DELINE,0.007730458397418261,unknown,unknown,1,1.376,1,unknown,0.022109900000941707,0.08171489999949699
+turn_off/session02/89c70a69937e4eda.wav,session02,en,Turn the light off,turn_off,TOOLY OF,0.006910806987434626,unknown,unknown,1,1.088,1,unknown,0.02080299999943236,0.08303480000176933
+silence/session02/94d4627a8ab34c4c.wav,session02,none,,silence,Ừ,0.00010862484487006441,unknown,silence,0,0.0,0,silence,0.020871500000794185,0.08152780000091298
+turn_on/session02/b4933b2ebeec408e.wav,session02,vi,Bật đèn lên,turn_on,BẬT ĐÈN LÊN,0.004368587397038937,turn_on,silence,1,0.512,1,turn_on,0.020063799998752074,0.0771554000020842
+turn_on/session02/48f2e7cc87094939.wav,session02,en,Turn the light on,turn_on,TOON D LIVE ON,0.007387856021523476,unknown,unknown,1,0.896,1,unknown,0.02210700000068755,0.07960040000034496
+turn_off/session02/d5c18c3d11c94f03.wav,session02,en,Lights off,turn_off,LIKE OF,0.007063786033540964,unknown,unknown,0,0.0,0,silence,0.01910169999973732,0.08283070000106818
+turn_on/session02/b678876bd4754656.wav,session02,vi,Bật đèn lên,turn_on,BẬT ĐÈN LÊN,0.005041835363954306,turn_on,turn_on,1,0.544,1,turn_on,0.02000169999882928,0.07352600000012899
+unknown/session02/fcaace30491f4cc4.wav,session02,en,Do not turn off the light,unknown,DO NO NOT TOOLF THE LINE,0.008503797464072704,unknown,unknown,1,1.6,1,unknown,0.025109999998676358,0.08755179999934626
+silence/session02/25439f2bed8d4d05.wav,session02,none,,silence,Ừ,0.00011694336717482656,unknown,silence,0,0.0,0,silence,0.021902899999986403,0.09033659999840893
+silence/session02/ae56920d1f974ff3.wav,session02,none,,silence,Ừ,0.00012025484465993941,unknown,silence,0,0.0,0,silence,0.020201600000291364,0.086304199998267
+silence/session02/3e5f112b232f4060.wav,session02,none,,silence,Ừ,0.00012168532703071833,unknown,silence,0,0.0,0,silence,0.02043959999718936,0.07731389999753446
+unknown/session02/a088d3daa9ad4d31.wav,session02,vi,Đừng bật đèn,unknown,ĐỪNG BẬT ĐÈN,0.004142830614000559,unknown,silence,0,0.0,0,silence,0.02005740000095102,0.0878549999979441
+turn_off/session02/8c4a938d306f47a8.wav,session02,vi,Tắt đèn đi,turn_off,TẮT ĐÈN ĐI,0.004750297870486975,turn_off,silence,1,0.48,1,turn_off,0.024316400002135197,0.0862764999983483
+unknown/session02/9c23714b8a71475d.wav,session02,vi,Đừng tắt đèn,unknown,ĐỪNG TẮT ĐÈN,0.004810540471225977,unknown,silence,1,0.96,1,unknown,0.020496500001172535,0.07839370000147028
+turn_off/session02/08a878e11c684028.wav,session02,en,Switch off the light,turn_off,SWITH OF THE LINE,0.009359676390886307,unknown,unknown,1,1.056,1,unknown,0.02274300000135554,0.07924230000207899
+unknown/session02/77a0586723a0415a.wav,session02,vi,Đừng tắt đèn,unknown,ĐỪNG TẮT ĐÈN,0.004826618358492851,unknown,silence,1,0.384,1,unknown,0.02042569999684929,0.076607499999227
+unknown/session02/0e99791d3b4b43ee.wav,session02,en,Hello,unknown,HELLO,0.0051512219943106174,unknown,unknown,1,0.448,1,unknown,0.02459669999734615,0.07786149999810732
+silence/session02/e09f86d4924f4e23.wav,session02,none,,silence,Ừ,0.00013053632574155927,unknown,silence,0,0.0,0,silence,0.022344900000462076,0.0784483999996155

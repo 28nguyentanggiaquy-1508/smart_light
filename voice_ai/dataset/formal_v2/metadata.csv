@@ -1,0 +1,141 @@
+﻿path,label,language,phrase,session,sample_rate,duration_seconds
+turn_off/session01/d54a46019345498d.wav,turn_off,en,Lights off,session01,16000,5
+silence/session01/c34324ef3f63495e.wav,silence,none,,session01,16000,5
+unknown/session01/e33ff6d2c71e4e63.wav,unknown,vi,Mở cửa,session01,16000,5
+turn_on/session01/dfc840d8946f47b5.wav,turn_on,vi,Cho đèn sáng,session01,16000,5
+turn_on/session01/35d9efa7462f4f37.wav,turn_on,vi,Bật đèn,session01,16000,5
+turn_on/session01/b3479400c93840f3.wav,turn_on,en,Lights on,session01,16000,5
+turn_off/session01/4a9dd23c9aa44373.wav,turn_off,vi,Tắt đèn,session01,16000,5
+unknown/session01/4a1fbf985f3c4ef8.wav,unknown,vi,Xin chào,session01,16000,5
+turn_on/session01/4bb8ba0abb0643b3.wav,turn_on,en,Switch on the light,session01,16000,5
+unknown/session01/1c93a6f2504149eb.wav,unknown,vi,Đừng bật đèn,session01,16000,5
+turn_off/session01/617cfcdca08d4ba6.wav,turn_off,vi,Tắt đèn đi,session01,16000,5
+silence/session01/85af9809bcc3483e.wav,silence,none,,session01,16000,5
+turn_on/session01/354ec24ef3ae4a9a.wav,turn_on,en,Turn on the light,session01,16000,5
+turn_off/session01/8cd229e2d2d44c72.wav,turn_off,vi,Cho đèn tắt,session01,16000,5
+turn_off/session01/7671d07c89f94b10.wav,turn_off,en,Turn the light off,session01,16000,5
+turn_on/session01/94b22763764842ec.wav,turn_on,vi,Mở đèn,session01,16000,5
+silence/session01/76de691041704b05.wav,silence,none,,session01,16000,5
+silence/session01/a6203dd862794efe.wav,silence,none,,session01,16000,5
+turn_on/session01/5a05f4f6d019435f.wav,turn_on,vi,Bật đèn giúp mình,session01,16000,5
+turn_off/session01/fe361d8147b94204.wav,turn_off,vi,Tắt đèn giúp mình,session01,16000,5
+unknown/session01/7929becbaec84e9c.wav,unknown,en,Open the door,session01,16000,5
+unknown/session01/29e1efb4fa8e40a2.wav,unknown,en,Do not turn on the light,session01,16000,5
+turn_off/session01/f9339445dfb74b69.wav,turn_off,vi,Tắt đèn nhé,session01,16000,5
+unknown/session01/4a4b0a3f6aad477f.wav,unknown,vi,Mở cửa,session01,16000,5
+turn_off/session01/21dc8425b5fd4da8.wav,turn_off,en,Switch off the light,session01,16000,5
+turn_on/session01/825d9bd111554736.wav,turn_on,vi,Mở đèn lên,session01,16000,5
+turn_off/session01/943543477ebf4ab6.wav,turn_off,vi,Tắt đèn đi,session01,16000,5
+turn_off/session01/20beb4df65114f7c.wav,turn_off,en,Switch off the light,session01,16000,5
+turn_on/session01/8feeaa6adb884b17.wav,turn_on,vi,Mở đèn,session01,16000,5
+silence/session01/dc61074c6cba43bf.wav,silence,none,,session01,16000,5
+turn_on/session01/ea883da64afa4665.wav,turn_on,vi,Bật đèn lên,session01,16000,5
+unknown/session01/339acb26b1044b72.wav,unknown,en,Do not turn on the light,session01,16000,5
+turn_off/session01/71afd924300c4d28.wav,turn_off,vi,Tắt đèn,session01,16000,5
+turn_on/session01/a19301b63e224a29.wav,turn_on,en,Turn on the light,session01,16000,5
+turn_on/session01/cb972074c6594124.wav,turn_on,vi,Mở đèn lên,session01,16000,5
+turn_on/session01/d54053a842784302.wav,turn_on,en,Lights on,session01,16000,5
+unknown/session01/7ba0db1fda224a56.wav,unknown,en,Do not turn off the light,session01,16000,5
+turn_off/session01/5ba34c7c5ca543aa.wav,turn_off,vi,Tắt đèn nhé,session01,16000,5
+turn_on/session01/d7451862eaea4bcb.wav,turn_on,en,Switch on the light,session01,16000,5
+silence/session01/ce368e6cfc71419f.wav,silence,none,,session01,16000,5
+turn_off/session01/92c43d6d9671404a.wav,turn_off,vi,Tắt cái đèn,session01,16000,5
+silence/session01/318fe428133e48b4.wav,silence,none,,session01,16000,5
+turn_on/session01/6752b48028d6460f.wav,turn_on,vi,Bật đèn giúp mình,session01,16000,5
+turn_off/session01/31ec9f7a6a604d3c.wav,turn_off,vi,Tắt đèn giúp mình,session01,16000,5
+unknown/session01/7785279691f246ab.wav,unknown,vi,Đừng tắt đèn,session01,16000,5
+turn_off/session01/0e360105af304e57.wav,turn_off,en,Turn off the light,session01,16000,5
+unknown/session01/d716cdb973e447f3.wav,unknown,vi,Tắt quạt,session01,16000,5
+unknown/session01/cfd0b02e1dc346ed.wav,unknown,en,Hello,session01,16000,5
+turn_on/session01/50d6a1eca29e4caa.wav,turn_on,en,Turn the light on,session01,16000,5
+unknown/session01/db728f9e5bfa4b99.wav,unknown,vi,Bật quạt,session01,16000,5
+unknown/session01/590570a9dd8b4672.wav,unknown,vi,Tắt quạt,session01,16000,5
+silence/session01/51431406499e4085.wav,silence,none,,session01,16000,5
+silence/session01/7f6323f4b90f439f.wav,silence,none,,session01,16000,5
+unknown/session01/82b1c55e33cc44d6.wav,unknown,vi,Xin chào,session01,16000,5
+unknown/session01/b0ddcf2dde27414d.wav,unknown,vi,Đừng bật đèn,session01,16000,5
+unknown/session01/6c2373e33efa4352.wav,unknown,en,Open the door,session01,16000,5
+turn_on/session01/e6a0eaa0eaa34f6c.wav,turn_on,vi,Bật đèn lên,session01,16000,5
+unknown/session01/4234728eead34580.wav,unknown,vi,Đừng tắt đèn,session01,16000,5
+turn_on/session01/c9a0680084a242e5.wav,turn_on,en,Turn the light on,session01,16000,5
+turn_off/session01/cc01d594448c4c6f.wav,turn_off,vi,Cho đèn tắt,session01,16000,5
+unknown/session01/3b82c9c8945b4208.wav,unknown,vi,Bật quạt,session01,16000,5
+silence/session01/bd5606ac52b34725.wav,silence,none,,session01,16000,5
+turn_off/session01/a359453a832c4a9a.wav,turn_off,en,Turn off the light,session01,16000,5
+unknown/session01/ff2baa0165424942.wav,unknown,en,Hello,session01,16000,5
+turn_off/session01/1f0de85d539e4167.wav,turn_off,en,Lights off,session01,16000,5
+turn_off/session01/78c5c3a18ac34d9e.wav,turn_off,vi,Tắt cái đèn,session01,16000,5
+turn_on/session01/287c1860121b45b3.wav,turn_on,vi,Cho đèn sáng,session01,16000,5
+turn_off/session01/feea226b62cd454b.wav,turn_off,en,Turn the light off,session01,16000,5
+turn_on/session01/12841b0433ab46f9.wav,turn_on,vi,Bật đèn,session01,16000,5
+unknown/session01/f22452bf75184ce2.wav,unknown,en,Do not turn off the light,session01,16000,5
+turn_on/session02/089054a3d7de46b9.wav,turn_on,vi,Bật đèn giúp mình,session02,16000,5
+unknown/session02/715163cb9c1147fd.wav,unknown,vi,Bật quạt,session02,16000,5
+turn_on/session02/222caad9871e488e.wav,turn_on,vi,Mở đèn,session02,16000,5
+turn_on/session02/66980a2130174e90.wav,turn_on,en,Switch on the light,session02,16000,5
+turn_off/session02/8a54b7f7dac94f2b.wav,turn_off,vi,Tắt đèn,session02,16000,5
+silence/session02/3373c7129b7b4154.wav,silence,none,,session02,16000,5
+unknown/session02/38ad16340cde40d9.wav,unknown,vi,Tắt quạt,session02,16000,5
+unknown/session02/c29ab8c1a23649cd.wav,unknown,vi,Bật quạt,session02,16000,5
+unknown/session02/6a872a15f5f84707.wav,unknown,en,Do not turn off the light,session02,16000,5
+turn_off/session02/76880ac47e0940a6.wav,turn_off,en,Turn the light off,session02,16000,5
+unknown/session02/0d268650afc4465d.wav,unknown,vi,Đừng bật đèn,session02,16000,5
+turn_on/session02/5a22b225404a4949.wav,turn_on,en,Turn on the light,session02,16000,5
+turn_off/session02/dda5bcddbace4000.wav,turn_off,en,Turn off the light,session02,16000,5
+unknown/session02/d4f7dc44da324223.wav,unknown,en,Do not turn on the light,session02,16000,5
+turn_on/session02/3f08ebe7ddc64ae3.wav,turn_on,vi,Mở đèn lên,session02,16000,5
+turn_off/session02/8376ad6204504b90.wav,turn_off,vi,Tắt đèn nhé,session02,16000,5
+turn_on/session02/1b633795b4fe4131.wav,turn_on,en,Lights on,session02,16000,5
+turn_on/session02/634fd1a5fafb4973.wav,turn_on,en,Switch on the light,session02,16000,5
+unknown/session02/a7f0e7dc9f1d4fc6.wav,unknown,vi,Mở cửa,session02,16000,5
+silence/session02/1a51f0b6ddf5451c.wav,silence,none,,session02,16000,5
+turn_on/session02/e970c73023f74f5c.wav,turn_on,vi,Mở đèn lên,session02,16000,5
+turn_off/session02/c21d9b2c44cd471e.wav,turn_off,vi,Tắt đèn giúp mình,session02,16000,5
+turn_on/session02/9572e5992c1544c2.wav,turn_on,vi,Mở đèn,session02,16000,5
+turn_on/session02/5c75783cf05247f7.wav,turn_on,vi,Bật đèn giúp mình,session02,16000,5
+turn_off/session02/399a78ad8e1643ea.wav,turn_off,en,Turn off the light,session02,16000,5
+turn_on/session02/8b77652a75a84120.wav,turn_on,vi,Bật đèn,session02,16000,5
+turn_off/session02/0a0554249dab486e.wav,turn_off,vi,Tắt cái đèn,session02,16000,5
+turn_off/session02/78e950210fcd4bf2.wav,turn_off,vi,Cho đèn tắt,session02,16000,5
+turn_on/session02/579f74e7ce934183.wav,turn_on,vi,Cho đèn sáng,session02,16000,5
+unknown/session02/e29da976f6514a9e.wav,unknown,vi,Xin chào,session02,16000,5
+unknown/session02/349e88449040472c.wav,unknown,vi,Xin chào,session02,16000,5
+turn_on/session02/dc9cf7e46d604bc2.wav,turn_on,en,Turn on the light,session02,16000,5
+unknown/session02/9d8e0b3850d74e69.wav,unknown,vi,Tắt quạt,session02,16000,5
+turn_off/session02/ecfe9c5a2067449d.wav,turn_off,vi,Tắt đèn giúp mình,session02,16000,5
+turn_off/session02/56eec938afdd4962.wav,turn_off,vi,Tắt đèn,session02,16000,5
+turn_on/session02/b9b3ac58b68c47fa.wav,turn_on,vi,Cho đèn sáng,session02,16000,5
+unknown/session02/ceb0aa914fe54ded.wav,unknown,en,Hello,session02,16000,5
+turn_off/session02/6b0ab1044e6745af.wav,turn_off,en,Switch off the light,session02,16000,5
+turn_off/session02/578f9b8048924ba9.wav,turn_off,vi,Tắt đèn đi,session02,16000,5
+turn_on/session02/a551ca49ee1c4776.wav,turn_on,en,Lights on,session02,16000,5
+silence/session02/1f2d98de349d43ea.wav,silence,none,,session02,16000,5
+turn_off/session02/d00ae8cd48c24165.wav,turn_off,en,Lights off,session02,16000,5
+turn_off/session02/b00cb8b8d8db4132.wav,turn_off,vi,Tắt đèn nhé,session02,16000,5
+unknown/session02/11e8bde209fa495b.wav,unknown,en,Open the door,session02,16000,5
+turn_on/session02/39f0e6ba2e7148a9.wav,turn_on,vi,Bật đèn,session02,16000,5
+turn_off/session02/bac64f6ab11548a8.wav,turn_off,vi,Cho đèn tắt,session02,16000,5
+unknown/session02/2ee6154f93984859.wav,unknown,vi,Mở cửa,session02,16000,5
+silence/session02/c293c075584a4ff6.wav,silence,none,,session02,16000,5
+turn_on/session02/bd0438e33c654c60.wav,turn_on,en,Turn the light on,session02,16000,5
+unknown/session02/2fdf6635b1b44aa2.wav,unknown,en,Open the door,session02,16000,5
+turn_off/session02/70d9e43307c04a2d.wav,turn_off,vi,Tắt cái đèn,session02,16000,5
+silence/session02/9094b0539bb04500.wav,silence,none,,session02,16000,5
+unknown/session02/36078add4ac14bad.wav,unknown,en,Do not turn on the light,session02,16000,5
+turn_off/session02/89c70a69937e4eda.wav,turn_off,en,Turn the light off,session02,16000,5
+silence/session02/94d4627a8ab34c4c.wav,silence,none,,session02,16000,5
+turn_on/session02/b4933b2ebeec408e.wav,turn_on,vi,Bật đèn lên,session02,16000,5
+turn_on/session02/48f2e7cc87094939.wav,turn_on,en,Turn the light on,session02,16000,5
+turn_off/session02/d5c18c3d11c94f03.wav,turn_off,en,Lights off,session02,16000,5
+turn_on/session02/b678876bd4754656.wav,turn_on,vi,Bật đèn lên,session02,16000,5
+unknown/session02/fcaace30491f4cc4.wav,unknown,en,Do not turn off the light,session02,16000,5
+silence/session02/25439f2bed8d4d05.wav,silence,none,,session02,16000,5
+silence/session02/ae56920d1f974ff3.wav,silence,none,,session02,16000,5
+silence/session02/3e5f112b232f4060.wav,silence,none,,session02,16000,5
+unknown/session02/a088d3daa9ad4d31.wav,unknown,vi,Đừng bật đèn,session02,16000,5
+turn_off/session02/8c4a938d306f47a8.wav,turn_off,vi,Tắt đèn đi,session02,16000,5
+unknown/session02/9c23714b8a71475d.wav,unknown,vi,Đừng tắt đèn,session02,16000,5
+turn_off/session02/08a878e11c684028.wav,turn_off,en,Switch off the light,session02,16000,5
+unknown/session02/77a0586723a0415a.wav,unknown,vi,Đừng tắt đèn,session02,16000,5
+unknown/session02/0e99791d3b4b43ee.wav,unknown,en,Hello,session02,16000,5
+silence/session02/e09f86d4924f4e23.wav,silence,none,,session02,16000,5

@@ -1,0 +1,13 @@
+﻿path,label,language,phrase,session,sample_rate,duration_seconds
+silence/pilot02/55a65e16cc8644da.wav,silence,none,,pilot02,16000,5
+turn_on/pilot02/e6759de8b1ae4182.wav,turn_on,vi,Mở đèn,pilot02,16000,5
+turn_on/pilot02/b250f86b9f314164.wav,turn_on,vi,Bật đèn,pilot02,16000,5
+unknown/pilot02/5381c5fd316a472f.wav,unknown,vi,Xin chào,pilot02,16000,5
+unknown/pilot02/aa606c075ee143b0.wav,unknown,vi,Mở cửa,pilot02,16000,5
+turn_off/pilot02/a96ab77476504e3d.wav,turn_off,vi,Tắt đèn,pilot02,16000,5
+turn_off/pilot02/c6e39e517c0e4d88.wav,turn_off,vi,Tắt đèn đi,pilot02,16000,5
+silence/pilot02/31e864397d98407b.wav,silence,none,,pilot02,16000,5
+silence/pilot02/a7a8bc5526cd459a.wav,silence,none,,pilot02,16000,5
+unknown/pilot02/f8e3e68bef524584.wav,unknown,en,Do not turn off the light,pilot02,16000,5
+turn_off/pilot02/7d92372c0887401d.wav,turn_off,en,Turn the light off,pilot02,16000,5
+turn_on/pilot02/96a8d3ce2eae4911.wav,turn_on,en,Turn the light on,pilot02,16000,5
