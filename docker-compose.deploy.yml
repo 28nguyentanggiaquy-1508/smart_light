@@ -1,0 +1,49 @@
+# Add to existing docker-compose.yml; leave Mosquitto and its external volume unchanged.
+services:
+  gateway:
+    build:
+      context: ./gateway
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      MQTT_HOST: mosquitto
+      MQTT_PORT: '1883'
+      MQTT_USERNAME: '${MQTT_USERNAME:?Set MQTT_USERNAME in PowerShell}'
+      MQTT_PASSWORD: '${MQTT_PASSWORD:?Set MQTT_PASSWORD in PowerShell}'
+      GATEWAY_TOKEN: '${GATEWAY_TOKEN:?Set GATEWAY_TOKEN in PowerShell}'
+    depends_on:
+      mosquitto:
+        condition: service_started
+    healthcheck:
+      test: ['CMD', 'python', '-c', 'import urllib.request; urllib.request.urlopen("http://127.0.0.1:8000/api/health", timeout=3).close()']
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+  web:
+    image: nginx:stable-alpine
+    restart: unless-stopped
+    depends_on:
+      gateway:
+        condition: service_healthy
+    ports:
+      - '127.0.0.1:8090:80'
+    volumes:
+      - type: bind
+        source: ./smart_light_app/build/web_public
+        target: /usr/share/nginx/html
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./nginx/default.conf
+        target: /etc/nginx/conf.d/default.conf
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ['CMD-SHELL', 'test -s /usr/share/nginx/html/index.html && wget -q -O /dev/null http://127.0.0.1/api/health']
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 5s

@@ -1,8 +1,17 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:smart_light_app/main.dart';
+import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
+import 'package:flutter/widgets.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUp(() {
+    SharedPreferencesAsyncPlatform.instance =
+        InMemorySharedPreferencesAsync.empty();
+  });
   testWidgets('Starts in safe demo mode and switches LED on/off', (
     tester,
   ) async {
@@ -43,5 +52,11 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Light is OFF'), findsOneWidget);
+    // Dispose the application and stop the network monitor.
+    await tester.pumpWidget(const SizedBox.shrink());
+
+    // Allow the outstanding network timeout to complete.
+    await tester.pump(const Duration(seconds: 4));
+    await tester.pump();
   });
 }

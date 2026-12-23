@@ -9,6 +9,8 @@ idf_component_register(
         "broker_discovery.c"
         "ble_offline.c"
         "light_controller.c"
+        "softap_provisioning.c"
+        "softap_direct.c"
 
     INCLUDE_DIRS
         "."
@@ -26,4 +28,8 @@ idf_component_register(
         bt
         lwip
         freertos
+        esp_http_server
+        esp_https_server
+        json
+    EMBED_TXTFILES "direct_server.pem" "direct_server_key.pem" "direct_token.key"
 )

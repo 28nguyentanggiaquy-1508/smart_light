@@ -1,0 +1,26 @@
+# Optional LAN TLS endpoint; preserve loopback-only web and existing MQTT services.
+services:
+  web-lan:
+    image: nginx:stable-alpine
+    restart: unless-stopped
+    depends_on:
+      web:
+        condition: service_healthy
+    ports:
+      - target: 443
+        published: '8443'
+        host_ip: '${LAN_IP:?Set LAN_IP to the laptop Wi-Fi IPv4}'
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: ./nginx/lan.conf
+        target: /etc/nginx/conf.d/default.conf
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: '${LAN_TLS_DIR:?Set LAN_TLS_DIR to the leaf certificate directory}'
+        target: /etc/nginx/lan-tls
+        read_only: true
+        bind:
+          create_host_path: false

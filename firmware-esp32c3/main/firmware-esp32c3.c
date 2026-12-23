@@ -28,6 +28,8 @@
 #include "mqtt_service.h"
 #include "config_manager.h"
 #include "network_reconfig.h"
+#include "softap_provisioning.h"
+#include "softap_direct.h"
 #include "broker_discovery.h"
 #include "ble_offline.h"
 
@@ -1008,8 +1010,59 @@ void app_main(void)
     /* Initialize network subsystem once. */
     network_init();
 
+    // One-shot physical Direct mode; never start MQTT or BLE in this boot.
+    if (network_direct_take_request())
+    {
+        xEventGroupSetBits(network_events, PROVISIONING_BIT);
+        xEventGroupClearBits(network_events, WIFI_CONNECTED_BIT);
+        ESP_LOGI(TAG, "BOOT MODE: SOFTAP DIRECT");
+        esp_err_t direct_err = softap_direct_run();
+        ESP_LOGI(TAG, "Direct session ended: %s", esp_err_to_name(direct_err));
+        esp_restart();
+        return;
+    }
+
     if (network_reconfig_requested())
     {
+
+#if SMARTLIGHT_SOFTAP_PROBE
+
+        ESP_LOGI(
+            TAG,
+            "BOOT MODE: SOFTAP NETWORK SETUP");
+
+        // Pause the original automatic Wi-Fi reconnect.
+        xEventGroupSetBits(
+            network_events,
+            PROVISIONING_BIT);
+
+        xEventGroupClearBits(
+            network_events,
+            WIFI_CONNECTED_BIT);
+
+        esp_err_t softap_result =
+            softap_provisioning_probe();
+
+        xEventGroupClearBits(
+            network_events,
+            PROVISIONING_BIT);
+
+        if (softap_result != ESP_OK)
+        {
+            ESP_LOGE(
+                TAG,
+                "SoftAP setup failed: %s",
+                esp_err_to_name(softap_result));
+
+            return;
+        }
+
+        ESP_LOGI(
+            TAG,
+            "SoftAP timeout, switching to BLE provisioning");
+
+#endif
+
         ESP_LOGI(
             TAG,
             "BOOT MODE: NETWORK PROVISIONING");

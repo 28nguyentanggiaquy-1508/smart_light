@@ -79,3 +79,17 @@ Thumbs.db
 *.mp3
 *.m4a
 *.flac
+# Smart Light - local backups, runtime and weights
+*.bak
+/tools/backups_*/
+/smart_light_app/deployment_backups/
+/voice_ai_archive_*/
+/bien_ai/runtime/
+/bien_ai/models/**/*.gguf
+/bien_ai/models/**/*.onnx
+/bien_ai/models/**/*.bin
+/bien_ai/models/**/*.tflite
+/bien_ai/models/**/*.ort
+*.pfx
+*.key.pem
+*.key.der

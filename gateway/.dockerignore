@@ -1,0 +1,6 @@
+**
+!Dockerfile
+!.dockerignore
+!requirements.txt
+!main.py
+!mqtt_service.py

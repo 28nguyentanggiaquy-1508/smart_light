@@ -54,7 +54,7 @@ static esp_err_t save_request(uint8_t value)
 }
 
 /* Read saved reconfiguration request */
-bool network_reconfig_requested(void)
+static uint8_t read_request(void)
 {
     nvs_handle_t handle;
 
@@ -90,7 +90,24 @@ bool network_reconfig_requested(void)
 
     nvs_close(handle);
 
-    return err == ESP_OK && requested == 1;
+    return err == ESP_OK ? requested : 0;
+}
+
+bool network_reconfig_requested(void)
+{
+    return read_request() == 1;
+}
+
+bool network_direct_take_request(void)
+{
+    if (read_request() != 2) return false;
+    // Consume before entering AP so a reset always returns to normal mode.
+    esp_err_t err = save_request(0);
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "Cannot consume Direct boot request: %s", esp_err_to_name(err));
+        return false;
+    }
+    return true;
 }
 
 /* Clear reconfiguration flag */
@@ -155,6 +172,7 @@ static void reconfig_button_task(void *arg)
         }
         else if (pressed)
         {
+            const TickType_t held = xTaskGetTickCount() - pressed_at;
             if (long_press)
             {
                 /* Wait for stable button release */
@@ -165,7 +183,8 @@ static void reconfig_button_task(void *arg)
                     continue;
                 }
 
-                esp_err_t err = save_request(1);
+                const bool direct = held >= pdMS_TO_TICKS(RECONFIG_DIRECT_HOLD_MS);
+                esp_err_t err = save_request(direct ? 2 : 1);
 
                 if (err == ESP_OK)
                 {
@@ -176,7 +195,7 @@ static void reconfig_button_task(void *arg)
 
                     ESP_LOGI(
                         TAG,
-                        "Restarting into network provisioning"
+                        "%s", direct ? "Restarting into SoftAP Direct" : "Restarting into network provisioning"
                     );
 
                     vTaskDelay(pdMS_TO_TICKS(250));
@@ -247,7 +266,7 @@ esp_err_t network_reconfig_button_start(void)
 
     ESP_LOGI(
         TAG,
-        "Hold BOOT for 3 seconds, then release"
+        "BOOT: hold 3-<7 seconds for setup; >=7 seconds for Direct; release"
     );
 
     return ESP_OK;

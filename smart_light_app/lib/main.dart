@@ -2,12 +2,15 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
-import 'voice_control_page.dart';
+
+import 'voice_control_platform.dart';
+
 import 'package:mqtt_client/mqtt_client.dart';
 import 'package:mqtt_client/mqtt_server_client.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'screens/network_setup_page.dart';
+import 'screens/gateway_control_page.dart';
 import 'screens/ble_direct_page.dart';
 import 'widgets/broker_discovery_button.dart';
 import 'services/network_monitor_service.dart';
@@ -46,10 +49,16 @@ class _SmartLightAppState extends State<SmartLightApp> {
       scaffoldBackgroundColor: const Color(0xff0b1220),
     ),
     themeMode: dark ? ThemeMode.dark : ThemeMode.light,
-    home: ControlPage(
-      dark: dark,
-      toggleTheme: () => setState(() => dark = !dark),
-    ),
+
+    home: kIsWeb
+        ? GatewayControlPage(
+            dark: dark,
+            toggleTheme: () => setState(() => dark = !dark),
+          )
+        : ControlPage(
+            dark: dark,
+            toggleTheme: () => setState(() => dark = !dark),
+          ),
   );
 }
 
@@ -141,6 +150,14 @@ class _ControlPageState extends State<ControlPage> {
 
   void startNetworkMonitor() {
     _networkTimer?.cancel();
+    _networkTimer = null;
+
+    // Web does not use the Android Wi-Fi MethodChannel.
+    if (kIsWeb) {
+      networkStatus = 'Web mode: MQTT Gateway not configured';
+      debugPrint('[NETWORK_MONITOR] Disabled on Web');
+      return;
+    }
 
     unawaited(checkNetwork());
 
@@ -152,7 +169,7 @@ class _ControlPageState extends State<ControlPage> {
   }
 
   Future<void> checkNetwork() async {
-    if (!mounted || disposing || _offlineMode || _networkPollBusy) {
+    if (kIsWeb || !mounted || disposing || _offlineMode || _networkPollBusy) {
       return;
     }
 
@@ -171,8 +188,11 @@ class _ControlPageState extends State<ControlPage> {
         next = null;
       }
 
-      if (!mounted || disposing || _offlineMode ||
-          pollGeneration != _networkGeneration) return;
+      if (!mounted ||
+          disposing ||
+          _offlineMode ||
+          pollGeneration != _networkGeneration)
+        return;
 
       final previousSignature = _wifiSnapshot?.signature;
       final nextSignature = next?.signature;
@@ -493,8 +513,13 @@ class _ControlPageState extends State<ControlPage> {
   }
 
   Future<void> connect() async {
-    if (_offlineMode || _blePageOpen || _voiceOpen || disposing ||
-        connecting || reconnecting || connected) {
+    if (_offlineMode ||
+        _blePageOpen ||
+        _voiceOpen ||
+        disposing ||
+        connecting ||
+        reconnecting ||
+        connected) {
       return;
     }
     if (loadingSettings) return;
@@ -584,12 +609,14 @@ class _ControlPageState extends State<ControlPage> {
     try {
       final attempt = c.connect(username.text.trim(), password.text);
       // If the socket finishes after cancellation/timeout, close only this client.
-      unawaited(attempt.then<void>((_) {
-        if (!isCurrentMqtt()) {
-          c.autoReconnect = false;
-          c.disconnect();
-        }
-      }, onError: (Object _, StackTrace __) {}));
+      unawaited(
+        attempt.then<void>((_) {
+          if (!isCurrentMqtt()) {
+            c.autoReconnect = false;
+            c.disconnect();
+          }
+        }, onError: (Object _, StackTrace __) {}),
+      );
       await attempt.timeout(const Duration(seconds: 15));
       if (!isCurrentMqtt()) {
         c.disconnect();
@@ -656,15 +683,18 @@ class _ControlPageState extends State<ControlPage> {
         closeConnection();
         _networkRecoveryWanted = true;
         _lastNetworkScan = null;
-        networkStatus = 'Kết nối thất bại. Đang tìm Broker trong mạng hiện tại.';
-        error = 'Kiểm tra IP, port, tài khoản và Firewall. Có thể chuyển sang BLE.';
+        networkStatus =
+            'Kết nối thất bại. Đang tìm Broker trong mạng hiện tại.';
+        error =
+            'Kiểm tra IP, port, tài khoản và Firewall. Có thể chuyển sang BLE.';
         addLog('Connection failed', '$broker:$p', Icons.error_outline);
       });
     }
   }
 
   bool get canControl =>
-      demo || (mqttReady && online == true && output != null && pending == null);
+      demo ||
+      (mqttReady && online == true && output != null && pending == null);
 
   // Use the existing controller, not a second MQTT client.
   Future<void> _openVoiceControl() async {
@@ -677,16 +707,24 @@ class _ControlPageState extends State<ControlPage> {
     final signature = _wifiSnapshot?.signature;
     final recoveryCount = reconnectCount;
     setState(() => _voiceOpen = true);
-    bool sameSession() => mounted && !disposing && canControl &&
-        demo == wasDemo && generation == sessionGeneration &&
-        identical(client, session) && _networkGeneration == networkGeneration &&
-        _voiceDeviceEpoch == deviceEpoch && reconnectCount == recoveryCount &&
+    bool sameSession() =>
+        mounted &&
+        !disposing &&
+        canControl &&
+        demo == wasDemo &&
+        generation == sessionGeneration &&
+        identical(client, session) &&
+        _networkGeneration == networkGeneration &&
+        _voiceDeviceEpoch == deviceEpoch &&
+        reconnectCount == recoveryCount &&
         ModalRoute.of(context)?.isCurrent == true &&
         WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed;
     try {
       final intent = await Navigator.of(context).push<String>(
-        MaterialPageRoute<String>(builder: (_) =>
-          VoiceControlPage(returnSelection: true, autoEnglishDemo: wasDemo)),
+        MaterialPageRoute<String>(
+          builder: (_) =>
+              VoiceControlPage(returnSelection: true, autoEnglishDemo: wasDemo),
+        ),
       );
       if (intent != 'turn_on' && intent != 'turn_off') return;
       if (!mounted || disposing) return;
@@ -694,18 +732,29 @@ class _ControlPageState extends State<ControlPage> {
       bool networkValid = wasDemo;
       if (!wasDemo && sameSession()) {
         try {
-          final current = await _networkMonitor.getSnapshot()
-              .timeout(const Duration(seconds: 3));
+          final current = await _networkMonitor.getSnapshot().timeout(
+            const Duration(seconds: 3),
+          );
           networkValid = current != null && current.signature == signature;
-        } catch (_) { networkValid = false; }
+        } catch (_) {
+          networkValid = false;
+        }
       }
       if (!mounted || disposing) return;
       if (!networkValid || !sameSession()) {
-        setState(() => error = 'Lệnh Voice đã hủy: kết nối hoặc trạng thái đã thay đổi.');
+        setState(
+          () =>
+              error = 'Lệnh Voice đã hủy: kết nối hoặc trạng thái đã thay đổi.',
+        );
         return;
       }
-      setState(() => addLog('VOICE · ${intent == "turn_on" ? "ON" : "OFF"}',
-          wasDemo ? 'Demo · Voice' : 'MQTT · Voice', Icons.mic));
+      setState(
+        () => addLog(
+          'VOICE · ${intent == "turn_on" ? "ON" : "OFF"}',
+          wasDemo ? 'Demo · Voice' : 'MQTT · Voice',
+          Icons.mic,
+        ),
+      );
       send(intent == 'turn_on');
     } finally {
       if (mounted && !disposing) setState(() => _voiceOpen = false);
@@ -1284,8 +1333,12 @@ class _ControlPageState extends State<ControlPage> {
   }
 
   void _setOfflineMode(bool enabled) {
-    if (!mounted || disposing || _blePageOpen || _voiceOpen ||
-        _offlineMode == enabled) return;
+    if (!mounted ||
+        disposing ||
+        _blePageOpen ||
+        _voiceOpen ||
+        _offlineMode == enabled)
+      return;
     disconnectMqtt();
     _networkTimer?.cancel();
     _networkTimer = null;
@@ -1311,8 +1364,8 @@ class _ControlPageState extends State<ControlPage> {
   }
 
   Future<void> _openOfflineBle() async {
-    if (!mounted || disposing || _blePageOpen || _voiceOpen ||
-        !_voiceSupported) return;
+    if (!mounted || disposing || _blePageOpen || _voiceOpen || !_voiceSupported)
+      return;
     if (!_offlineMode) _setOfflineMode(true);
     if (!_offlineMode) return;
     setState(() => _blePageOpen = true);
@@ -1327,33 +1380,46 @@ class _ControlPageState extends State<ControlPage> {
     }
   }
 
-  Widget _connectionModeCard() => surface(Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      const Text('Connection mode', style: TextStyle(fontWeight: FontWeight.bold)),
-      const SizedBox(height: 8),
-      Text(_offlineMode ? 'OFFLINE / BLUETOOTH' : 'WI-FI / MQTT'),
-      const SizedBox(height: 8),
-      Text(_offlineMode
-          ? 'MQTT và tìm Broker đã tạm dừng trong app. Mở Bluetooth để điều khiển.'
-          : 'Kết nối MQTT qua mạng nội bộ. Chuyển BLE nếu mạng không khả dụng.'),
-      const SizedBox(height: 12),
-      FilledButton.icon(
-        onPressed: _voiceSupported && !_blePageOpen && !_voiceOpen
-            ? _openOfflineBle : null,
-        icon: const Icon(Icons.bluetooth),
-        label: const Text('OFFLINE / BLUETOOTH'),
-      ),
-      if (_offlineMode)
-        OutlinedButton.icon(
-          onPressed: _blePageOpen || _voiceOpen ? null : () => _setOfflineMode(false),
-          icon: const Icon(Icons.wifi),
-          label: const Text('RETURN TO WI-FI / MQTT'),
+  Widget _connectionModeCard() => surface(
+    Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const Text(
+          'Connection mode',
+          style: TextStyle(fontWeight: FontWeight.bold),
         ),
-      if (_offlineMode && !demo)
-        OutlinedButton(onPressed: enableDemo, child: const Text('USE DEMO MODE')),
-    ],
-  ));
+        const SizedBox(height: 8),
+        Text(_offlineMode ? 'OFFLINE / BLUETOOTH' : 'WI-FI / MQTT'),
+        const SizedBox(height: 8),
+        Text(
+          _offlineMode
+              ? 'MQTT và tìm Broker đã tạm dừng trong app. Mở Bluetooth để điều khiển.'
+              : 'Kết nối MQTT qua mạng nội bộ. Chuyển BLE nếu mạng không khả dụng.',
+        ),
+        const SizedBox(height: 12),
+        FilledButton.icon(
+          onPressed: _voiceSupported && !_blePageOpen && !_voiceOpen
+              ? _openOfflineBle
+              : null,
+          icon: const Icon(Icons.bluetooth),
+          label: const Text('OFFLINE / BLUETOOTH'),
+        ),
+        if (_offlineMode)
+          OutlinedButton.icon(
+            onPressed: _blePageOpen || _voiceOpen
+                ? null
+                : () => _setOfflineMode(false),
+            icon: const Icon(Icons.wifi),
+            label: const Text('RETURN TO WI-FI / MQTT'),
+          ),
+        if (_offlineMode && !demo)
+          OutlinedButton(
+            onPressed: enableDemo,
+            child: const Text('USE DEMO MODE'),
+          ),
+      ],
+    ),
+  );
 
   Widget networkStatusCard() {
     return Container(
@@ -1461,165 +1527,167 @@ class _ControlPageState extends State<ControlPage> {
     _connectionModeCard(),
     const SizedBox(height: 16),
     if (!_offlineMode) ...[
-    const Text(
-      'MQTT Settings',
-      style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
-    ),
+      const Text(
+        'MQTT Settings',
+        style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+      ),
 
-    const SizedBox(height: 12),
-    mqttConnectionIndicator(),
-    const SizedBox(height: 16),
+      const SizedBox(height: 12),
+      mqttConnectionIndicator(),
+      const SizedBox(height: 16),
 
-    networkStatusCard(),
-    const SizedBox(height: 16),
+      networkStatusCard(),
+      const SizedBox(height: 16),
 
-    BrokerDiscoveryButton(
-      enabled:
-          wifiReady &&
-          !_networkScanBusy &&
-          !connected &&
-          !mqttBusy &&
-          !loadingSettings,
+      BrokerDiscoveryButton(
+        enabled:
+            wifiReady &&
+            !_networkScanBusy &&
+            !connected &&
+            !mqttBusy &&
+            !loadingSettings,
 
-      onSelected: (broker) {
-        setState(() {
-          final changed =
-              host.text.trim() != broker.host ||
-              port.text.trim() != broker.port.toString();
+        onSelected: (broker) {
+          setState(() {
+            final changed =
+                host.text.trim() != broker.host ||
+                port.text.trim() != broker.port.toString();
 
-          host.text = broker.host;
+            host.text = broker.host;
 
-          port.text = broker.port.toString();
+            port.text = broker.port.toString();
 
-          if (changed) {
-            password.clear();
-          }
-        });
-      },
-    ),
+            if (changed) {
+              password.clear();
+            }
+          });
+        },
+      ),
 
-    const SizedBox(height: 16),
+      const SizedBox(height: 16),
 
-    const SizedBox(height: 12),
-    surface(
-      Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          TextField(
-            controller: host,
-            enabled: !connected && !mqttBusy && !loadingSettings,
-            decoration: const InputDecoration(
-              labelText: 'Broker host',
-              hintText: 'Nhập IP hoặc hostname của MQTT Broker',
-              prefixIcon: Icon(Icons.dns_outlined),
-              border: OutlineInputBorder(),
+      const SizedBox(height: 12),
+      surface(
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            TextField(
+              controller: host,
+              enabled: !connected && !mqttBusy && !loadingSettings,
+              decoration: const InputDecoration(
+                labelText: 'Broker host',
+                hintText: 'Nhập IP hoặc hostname của MQTT Broker',
+                prefixIcon: Icon(Icons.dns_outlined),
+                border: OutlineInputBorder(),
+              ),
             ),
-          ),
-          const SizedBox(height: 14),
-          TextField(
-            controller: port,
-            enabled: !connected && !mqttBusy && !loadingSettings,
-            keyboardType: TextInputType.number,
-            decoration: const InputDecoration(
-              labelText: 'Port',
-              border: OutlineInputBorder(),
+            const SizedBox(height: 14),
+            TextField(
+              controller: port,
+              enabled: !connected && !mqttBusy && !loadingSettings,
+              keyboardType: TextInputType.number,
+              decoration: const InputDecoration(
+                labelText: 'Port',
+                border: OutlineInputBorder(),
+              ),
             ),
-          ),
-          const SizedBox(height: 14),
-          TextField(
-            controller: username,
-            enabled: !connected && !mqttBusy && !loadingSettings,
-            decoration: const InputDecoration(
-              labelText: 'Username',
-              border: OutlineInputBorder(),
+            const SizedBox(height: 14),
+            TextField(
+              controller: username,
+              enabled: !connected && !mqttBusy && !loadingSettings,
+              decoration: const InputDecoration(
+                labelText: 'Username',
+                border: OutlineInputBorder(),
+              ),
             ),
-          ),
-          const SizedBox(height: 14),
-          TextField(
-            controller: password,
-            enabled: !connected && !mqttBusy && !loadingSettings,
-            obscureText: obscure,
-            autocorrect: false,
-            enableSuggestions: false,
-            decoration: InputDecoration(
-              labelText: 'Password',
-              border: const OutlineInputBorder(),
-              suffixIcon: IconButton(
-                onPressed: () => setState(() => obscure = !obscure),
-                icon: Icon(
-                  obscure
-                      ? Icons.visibility_outlined
-                      : Icons.visibility_off_outlined,
+            const SizedBox(height: 14),
+            TextField(
+              controller: password,
+              enabled: !connected && !mqttBusy && !loadingSettings,
+              obscureText: obscure,
+              autocorrect: false,
+              enableSuggestions: false,
+              decoration: InputDecoration(
+                labelText: 'Password',
+                border: const OutlineInputBorder(),
+                suffixIcon: IconButton(
+                  onPressed: () => setState(() => obscure = !obscure),
+                  icon: Icon(
+                    obscure
+                        ? Icons.visibility_outlined
+                        : Icons.visibility_off_outlined,
+                  ),
                 ),
               ),
             ),
-          ),
-          const SizedBox(height: 18),
-          const Text('MQTT 3.1.1 · QoS 1 · Retain OFF cho lệnh'),
-          const SizedBox(height: 10),
-          if (connecting) const LinearProgressIndicator(),
-          if (connecting) const SizedBox(height: 10),
-          if (connecting)
-            OutlinedButton(onPressed: disconnectMqtt, child: const Text('CANCEL CONNECTION')),
-          FilledButton.icon(
-            onPressed: (connecting || loadingSettings)
-                ? null
-                : (connected || reconnecting)
-                ? disconnectMqtt
-                : connect,
-            icon: Icon(
-              (connected || reconnecting) ? Icons.link_off : Icons.link,
-            ),
-            label: Text(
-              connecting
-                  ? 'Connecting…'
+            const SizedBox(height: 18),
+            const Text('MQTT 3.1.1 · QoS 1 · Retain OFF cho lệnh'),
+            const SizedBox(height: 10),
+            if (connecting) const LinearProgressIndicator(),
+            if (connecting) const SizedBox(height: 10),
+            if (connecting)
+              OutlinedButton(
+                onPressed: disconnectMqtt,
+                child: const Text('CANCEL CONNECTION'),
+              ),
+            FilledButton.icon(
+              onPressed: (connecting || loadingSettings)
+                  ? null
                   : (connected || reconnecting)
-                  ? 'DISCONNECT'
-                  : 'CONNECT BROKER',
+                  ? disconnectMqtt
+                  : connect,
+              icon: Icon(
+                (connected || reconnecting) ? Icons.link_off : Icons.link,
+              ),
+              label: Text(
+                connecting
+                    ? 'Connecting…'
+                    : (connected || reconnecting)
+                    ? 'DISCONNECT'
+                    : 'CONNECT BROKER',
+              ),
             ),
-          ),
 
-          OutlinedButton(
-            onPressed: enableDemo,
-            child: const Text('USE DEMO MODE'),
-          ),
-        ],
+            OutlinedButton(
+              onPressed: enableDemo,
+              child: const Text('USE DEMO MODE'),
+            ),
+          ],
+        ),
       ),
-    ),
-    const SizedBox(height: 16),
-    surface(
-      const Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text('Topics', style: TextStyle(fontWeight: FontWeight.bold)),
-          SizedBox(height: 8),
-          Text('TX: $controlTopic'),
-          Text('RX: $statusTopic'),
-          Text('RX: $deviceTopic'),
-          SizedBox(height: 12),
-          Text(
-            'MQTT TCP không có TLS: chỉ dùng trên mạng lab riêng đáng tin cậy. Mật khẩu chỉ giữ trong bộ nhớ phiên app; không ghi ra file.',
-          ),
-        ],
+      const SizedBox(height: 16),
+      surface(
+        const Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Topics', style: TextStyle(fontWeight: FontWeight.bold)),
+            SizedBox(height: 8),
+            Text('TX: $controlTopic'),
+            Text('RX: $statusTopic'),
+            Text('RX: $deviceTopic'),
+            SizedBox(height: 12),
+            Text(
+              'MQTT TCP không có TLS: chỉ dùng trên mạng lab riêng đáng tin cậy. Mật khẩu chỉ giữ trong bộ nhớ phiên app; không ghi ra file.',
+            ),
+          ],
+        ),
       ),
-    ),
 
-    const SizedBox(height: 16),
+      if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) ...[
+        const SizedBox(height: 16),
 
-    OutlinedButton.icon(
-      onPressed: () {
-        Navigator.of(context).push(
-          MaterialPageRoute(builder: (context) => const NetworkSetupPage()),
-        );
-      },
+        OutlinedButton.icon(
+          onPressed: () {
+            Navigator.of(context).push(
+              MaterialPageRoute(builder: (context) => const NetworkSetupPage()),
+            );
+          },
+          icon: const Icon(Icons.bluetooth_searching),
+          label: const Text('NETWORK SETUP'),
+        ),
 
-      icon: const Icon(Icons.bluetooth_searching),
-
-      label: const Text('NETWORK SETUP'),
-    ),
-
-    const SizedBox(height: 16),
-
+        const SizedBox(height: 16),
+      ],
     ],
   ];
 }

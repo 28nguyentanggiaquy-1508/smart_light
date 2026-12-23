@@ -42,6 +42,9 @@ static const char *source_name(
         case LIGHT_SOURCE_BLE:
             return "BLE";
 
+        case LIGHT_SOURCE_SOFTAP:
+            return "SOFTAP";
+
         default:
             return "NONE";
     }
@@ -197,7 +200,8 @@ esp_err_t light_controller_set(
 
     if (
         source != LIGHT_SOURCE_MQTT &&
-        source != LIGHT_SOURCE_BLE
+        source != LIGHT_SOURCE_BLE &&
+        source != LIGHT_SOURCE_SOFTAP
     )
     {
         return ESP_ERR_INVALID_ARG;
@@ -287,7 +291,8 @@ esp_err_t light_controller_on_disconnect(
 
     if (
         source != LIGHT_SOURCE_MQTT &&
-        source != LIGHT_SOURCE_BLE
+        source != LIGHT_SOURCE_BLE &&
+        source != LIGHT_SOURCE_SOFTAP
     )
     {
         return ESP_ERR_INVALID_ARG;

@@ -12,8 +12,8 @@ typedef enum
 {
     LIGHT_SOURCE_NONE = 0,
     LIGHT_SOURCE_MQTT,
-    LIGHT_SOURCE_BLE
-
+    LIGHT_SOURCE_BLE,
+    LIGHT_SOURCE_SOFTAP
 } light_source_t;
 
 typedef struct

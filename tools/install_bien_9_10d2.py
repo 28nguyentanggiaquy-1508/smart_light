@@ -1,0 +1,659 @@
+import argparse, hashlib, sys
+from pathlib import Path
+PATCHES = {'smart_light_app/lib/screens/bien_preview_page.dart': ('5a33b297ce89db479d6eedec347da9398047daae3d6df0754d2cbcc14ff03791',
+                                                        "import 'dart:async';\n"
+                                                        "import 'dart:convert';\n"
+                                                        "import 'dart:typed_data';\n"
+                                                        "import 'package:material_ui/material_ui.dart';\n"
+                                                        "import '../services/bien_preview_service.dart';\n"
+                                                        "import '../services/bien_browser_audio.dart';\n"
+                                                        "import '../services/bien_browser_playback.dart';\n"
+                                                        '\n'
+                                                        'class BienPreviewPage extends StatefulWidget {\n'
+                                                        '  const BienPreviewPage({super.key});\n'
+                                                        '  @override\n'
+                                                        '  State<BienPreviewPage> createState() => '
+                                                        '_BienPreviewPageState();\n'
+                                                        '}\n'
+                                                        'class _BienPreviewPageState extends '
+                                                        'State<BienPreviewPage> with WidgetsBindingObserver '
+                                                        '{\n'
+                                                        '  final _service = BienPreviewService();\n'
+                                                        '  final _keyInput = TextEditingController();\n'
+                                                        '  final _input = TextEditingController();\n'
+                                                        '  final _scroll = ScrollController();\n'
+                                                        '  final _turns = <({String text, bool user, String? '
+                                                        'route})>[];\n'
+                                                        '  String? _token;\n'
+                                                        '  String? _error;\n'
+                                                        '  bool _busy = false;\n'
+                                                        '  bool _audioReady = false;\n'
+                                                        '  bool _recording = false;\n'
+                                                        '  bool _playing = false;\n'
+                                                        '  Uint8List? _latestWav;\n'
+                                                        '  bool _voiceActive = false;\n'
+                                                        '  int _voiceGeneration = 0;\n'
+                                                        "  String _voiceStatus = 'Phiên chưa mở';\n"
+                                                        '  Timer? _idleTimer;\n'
+                                                        '  final _voiceHistory = <Map<String, String>>[];\n'
+                                                        '\n'
+                                                        '  @override\n'
+                                                        '  void initState() {\n'
+                                                        '    super.initState();\n'
+                                                        '    WidgetsBinding.instance.addObserver(this);\n'
+                                                        '  }\n'
+                                                        '\n'
+                                                        '  @override\n'
+                                                        '  void didChangeAppLifecycleState(AppLifecycleState '
+                                                        'state) {\n'
+                                                        '    if (state == AppLifecycleState.hidden || state '
+                                                        '== AppLifecycleState.paused || state == '
+                                                        'AppLifecycleState.detached) {\n'
+                                                        "      if (_voiceActive) _endVoice('Đã dừng phiên vì "
+                                                        "ứng dụng không còn hiển thị.');\n"
+                                                        '    }\n'
+                                                        '  }\n'
+                                                        '\n'
+                                                        '  bool _currentVoice(int generation) => mounted && '
+                                                        '_voiceActive && _voiceGeneration == generation;\n'
+                                                        '\n'
+                                                        '  void _endVoice(String reason) {\n'
+                                                        '    _voiceGeneration++;\n'
+                                                        '    _idleTimer?.cancel();\n'
+                                                        '    _voiceHistory.clear();\n'
+                                                        '    cancelBienAudio();\n'
+                                                        '    stopBienWav();\n'
+                                                        '    if (mounted) setState(() {\n'
+                                                        '      _voiceActive = false;\n'
+                                                        '      _recording = false;\n'
+                                                        '      _playing = false;\n'
+                                                        '      _voiceStatus = reason;\n'
+                                                        '    });\n'
+                                                        '    // Keep _busy until the previous async '
+                                                        'operation has actually settled.\n'
+                                                        '  }\n'
+                                                        '\n'
+                                                        '  void _armIdle(int generation) {\n'
+                                                        '    _idleTimer?.cancel();\n'
+                                                        '    _idleTimer = Timer(const Duration(seconds: 30), '
+                                                        '() {\n'
+                                                        "      if (_currentVoice(generation)) _endVoice('Đã "
+                                                        'kết thúc phiên: 30 giây chưa nhận diện được tiếng '
+                                                        "nói.');\n"
+                                                        '    });\n'
+                                                        '  }\n'
+                                                        '\n'
+                                                        '  void _rememberVoice(String question, String '
+                                                        'reply) {\n'
+                                                        "    _voiceHistory.add({'user': question, "
+                                                        "'assistant': reply});\n"
+                                                        '    while (_voiceHistory.length > 6 || '
+                                                        '_voiceHistory.fold<int>(0, (n, h) => n + '
+                                                        "utf8.encode(h['user']! + h['assistant']!).length) > "
+                                                        '3800) {\n'
+                                                        '      _voiceHistory.removeAt(0);\n'
+                                                        '    }\n'
+                                                        '  }\n'
+                                                        '\n'
+                                                        '  bool _isEndPhrase(String text) {\n'
+                                                        '    final normalized = '
+                                                        "text.toLowerCase().replaceAll(RegExp(r'[,.!?;:]'), "
+                                                        "' ').replaceAll(RegExp(r'\\s+'), ' ').trim();\n"
+                                                        "    return const {'kết thúc cuộc trò chuyện', 'kết "
+                                                        "thúc hội thoại', 'dừng hội thoại', 'thôi biển kết "
+                                                        "thúc cuộc trò chuyện', 'biển ơi kết thúc cuộc trò "
+                                                        "chuyện'}.contains(normalized);\n"
+                                                        '  }\n'
+                                                        '\n'
+                                                        '  void _scrollToLatest() {\n'
+                                                        '    '
+                                                        'WidgetsBinding.instance.addPostFrameCallback((_) {\n'
+                                                        '      if (mounted && _scroll.hasClients) '
+                                                        '_scroll.jumpTo(_scroll.position.maxScrollExtent);\n'
+                                                        '    });\n'
+                                                        '  }\n'
+                                                        '\n'
+                                                        '  Future<void> _startVoice({bool waitForWake = '
+                                                        'false}) async {\n'
+                                                        '    final token = _token;\n'
+                                                        '    if (_busy || _voiceActive || !_audioReady || '
+                                                        '!_service.sessionReady || token == null) return;\n'
+                                                        '    if (waitForWake && !_service.wakeReady) '
+                                                        'return;\n'
+                                                        '    var waiting = waitForWake;\n'
+                                                        '    final generation = ++_voiceGeneration;\n'
+                                                        '    _voiceHistory.clear();\n'
+                                                        '    setState(() { _voiceActive = true; _busy = '
+                                                        'true; _error = null; _latestWav = null; });\n'
+                                                        '    _armIdle(generation);\n'
+                                                        '    try {\n'
+                                                        '      while (_currentVoice(generation)) {\n'
+                                                        '        setState(() { _recording = true; '
+                                                        "_voiceStatus = waiting ? 'Đang chờ gọi Biển ơi · "
+                                                        "tối đa 30 giây' : 'Đang nghe · nói trong 6 giây'; "
+                                                        '});\n'
+                                                        '        final pcm = await recordBienAudio();\n'
+                                                        '        if (!_currentVoice(generation)) return;\n'
+                                                        '        setState(() { _recording = false; '
+                                                        "_voiceStatus = waiting ? 'Đang kiểm tra tên Biển' : "
+                                                        "'Đang nhận diện'; });\n"
+                                                        '        if (waiting) {\n'
+                                                        '          final hit = await '
+                                                        '_service.detectWake(token, pcm);\n'
+                                                        '          if (!_currentVoice(generation)) return;\n'
+                                                        '          if (!hit) continue;\n'
+                                                        '          waiting = false;\n'
+                                                        '          _idleTimer?.cancel();\n'
+                                                        "          setState(() => _voiceStatus = 'Đã gọi "
+                                                        "Biển · đang chuẩn bị lời chào');\n"
+                                                        '          final greeting = await '
+                                                        "_service.synthesize(token, 'Tôi đang lắng nghe "
+                                                        "bạn.');\n"
+                                                        '          if (!_currentVoice(generation)) return;\n'
+                                                        '          setState(() { _playing = true; '
+                                                        "_voiceStatus = 'Biển đang nói'; });\n"
+                                                        '          await playBienWav(greeting);\n'
+                                                        '          if (!_currentVoice(generation)) return;\n'
+                                                        '          setState(() => _playing = false);\n'
+                                                        '          _armIdle(generation);\n'
+                                                        '          continue; // discard wake capture, never '
+                                                        'forward to chat\n'
+                                                        '        }\n'
+                                                        '        String text;\n'
+                                                        '        try {\n'
+                                                        '          text = await _service.transcribe(token, '
+                                                        'pcm);\n'
+                                                        '        } on StateError catch (e) {\n'
+                                                        '          if (!_currentVoice(generation)) return;\n'
+                                                        '          // Only a verified no-speech result is '
+                                                        'eligible for another capture.\n'
+                                                        "          if (e.message == 'Không phát hiện tiếng "
+                                                        "nói.') continue;\n"
+                                                        '          rethrow;\n'
+                                                        '        }\n'
+                                                        '        if (!_currentVoice(generation)) return;\n'
+                                                        '        _idleTimer?.cancel();\n'
+                                                        '        if (_isEndPhrase(text)) {\n'
+                                                        "          _endVoice('Đã kết thúc phiên theo yêu "
+                                                        "cầu.');\n"
+                                                        '          return;\n'
+                                                        '        }\n'
+                                                        '        setState(() {\n'
+                                                        "          _voiceStatus = 'Biển đang xử lý';\n"
+                                                        '          _latestWav = null;\n'
+                                                        '          _turns.add((text: text, user: true, '
+                                                        'route: null));\n'
+                                                        '        });\n'
+                                                        '        _scrollToLatest();\n'
+                                                        '        final answer = await '
+                                                        '_service.sessionChat(token, text, List<Map<String, '
+                                                        'String>>.of(_voiceHistory));\n'
+                                                        '        if (!_currentVoice(generation)) return;\n'
+                                                        "        final reply = answer['reply'] as String;\n"
+                                                        '        _rememberVoice(text, reply);\n'
+                                                        '        setState(() {\n'
+                                                        '          _turns.add((text: reply, user: false, '
+                                                        "route: answer['route'] as String));\n"
+                                                        '          if (_turns.length > 40) '
+                                                        '_turns.removeRange(0, _turns.length - 40);\n'
+                                                        "          _voiceStatus = 'Đang tạo giọng Biển';\n"
+                                                        '        });\n'
+                                                        '        _scrollToLatest();\n'
+                                                        '        final wav = await '
+                                                        '_service.synthesize(token, reply);\n'
+                                                        '        if (!_currentVoice(generation)) return;\n'
+                                                        '        setState(() { _latestWav = wav; _playing = '
+                                                        "true; _voiceStatus = 'Biển đang nói'; });\n"
+                                                        '        await playBienWav(wav);\n'
+                                                        '        if (!_currentVoice(generation)) return;\n'
+                                                        '        setState(() => _playing = false);\n'
+                                                        '        _armIdle(generation);\n'
+                                                        '      }\n'
+                                                        '    } catch (_) {\n'
+                                                        '      if (_currentVoice(generation)) {\n'
+                                                        "        _endVoice('Phiên đã dừng do lỗi thu âm, kết "
+                                                        "nối hoặc phát giọng.');\n"
+                                                        "        setState(() => _error = 'Không tự gửi lại. "
+                                                        'Nếu đã có câu trả lời, bạn có thể phát lại thủ '
+                                                        "công.');\n"
+                                                        '      }\n'
+                                                        '    } finally {\n'
+                                                        '      _idleTimer?.cancel();\n'
+                                                        '      _voiceHistory.clear();\n'
+                                                        '      if (mounted) setState(() { _busy = false; '
+                                                        '_recording = false; _playing = false; });\n'
+                                                        '    }\n'
+                                                        '  }\n'
+                                                        '\n'
+                                                        '  Future<void> _playLatest() async {\n'
+                                                        '    final wav = _latestWav;\n'
+                                                        '    if (_busy || wav == null || _token == null) '
+                                                        'return;\n'
+                                                        '    setState(() { _busy = true; _playing = true; '
+                                                        '_error = null; });\n'
+                                                        '    try {\n'
+                                                        '      await playBienWav(wav);\n'
+                                                        '    } catch (_) {\n'
+                                                        "      if (mounted) setState(() => _error = 'Không "
+                                                        'phát được giọng Biển. Kiểm tra loa và thử phát '
+                                                        "lại.');\n"
+                                                        '    } finally {\n'
+                                                        '      if (mounted) setState(() { _busy = false; '
+                                                        '_playing = false; });\n'
+                                                        '    }\n'
+                                                        '  }\n'
+                                                        '  Future<void> _record() async {\n'
+                                                        '    final token = _token;\n'
+                                                        '    if (_busy || !_audioReady || token == null) '
+                                                        'return;\n'
+                                                        '    setState(() { _busy = true; _recording = true; '
+                                                        '_error = null; });\n'
+                                                        '    try {\n'
+                                                        '      final pcm = await recordBienAudio();\n'
+                                                        '      if (!mounted) return;\n'
+                                                        '      setState(() => _recording = false);\n'
+                                                        '      final text = await _service.transcribe(token, '
+                                                        'pcm);\n'
+                                                        '      if (!mounted) return;\n'
+                                                        '      setState(() { _input.text = text; });\n'
+                                                        '    } catch (e) {\n'
+                                                        '      if (mounted) setState(() => _error = e is '
+                                                        "StateError ? e.message.toString() : 'Không thu âm "
+                                                        "được. Kiểm tra quyền microphone hoặc thử lại.');\n"
+                                                        '    } finally {\n'
+                                                        '      if (mounted) setState(() { _busy = false; '
+                                                        '_recording = false; });\n'
+                                                        '    }\n'
+                                                        '  }\n'
+                                                        '  Future<void> _connect() async {\n'
+                                                        '    final token = _keyInput.text.trim();\n'
+                                                        '    if (_busy || token.isEmpty) return;\n'
+                                                        '    setState(() { _busy = true; _error = null; });\n'
+                                                        '    try {\n'
+                                                        '      final audioReady = await '
+                                                        '_service.connect(token);\n'
+                                                        '      if (!mounted) return;\n'
+                                                        '      setState(() { _token = token; _audioReady = '
+                                                        'audioReady; _keyInput.clear(); });\n'
+                                                        '    } catch (_) {\n'
+                                                        "      if (mounted) setState(() => _error = 'Không "
+                                                        'kết nối được Local API. Kiểm tra token, origin và '
+                                                        "terminal Python.');\n"
+                                                        '    } finally { if (mounted) setState(() => _busy = '
+                                                        'false); }\n'
+                                                        '  }\n'
+                                                        '  Future<void> _send() async {\n'
+                                                        '    final token = _token;\n'
+                                                        '    final text = _input.text.trim();\n'
+                                                        '    if (_busy || token == null || text.isEmpty || '
+                                                        'text.length > 600) return;\n'
+                                                        '    setState(() { _busy = true; _error = null; '
+                                                        '_latestWav = null; _turns.add((text: text, user: '
+                                                        'true, route: null)); _input.clear(); });\n'
+                                                        '    try {\n'
+                                                        '      final answer = await _service.chat(token, '
+                                                        'text);\n'
+                                                        '      if (!mounted) return;\n'
+                                                        "      final reply = answer['reply'] as String;\n"
+                                                        '      setState(() => _turns.add((text: reply, user: '
+                                                        "false, route: answer['route'] as String)));\n"
+                                                        '      if (_service.ttsReady) {\n'
+                                                        '        try {\n'
+                                                        '          final wav = await '
+                                                        '_service.synthesize(token, reply);\n'
+                                                        '          if (mounted) setState(() => _latestWav = '
+                                                        'wav);\n'
+                                                        '        } catch (_) {\n'
+                                                        "          if (mounted) setState(() => _error = 'Đã "
+                                                        'nhận văn bản nhưng chưa tạo được giọng Biển. Kiểm '
+                                                        "tra Piper TTS.');\n"
+                                                        '        }\n'
+                                                        '      }\n'
+                                                        '    } catch (_) {\n'
+                                                        "      if (mounted) setState(() => _error = 'Không "
+                                                        'nhận được phản hồi. Kiểm tra llama-server và Local '
+                                                        "API. Không tự gửi lại.');\n"
+                                                        '    } finally {\n'
+                                                        '      if (mounted) {\n'
+                                                        '        setState(() { _busy = false; if '
+                                                        '(_turns.length > 40) _turns.removeRange(0, '
+                                                        '_turns.length - 40); });\n'
+                                                        '        '
+                                                        'WidgetsBinding.instance.addPostFrameCallback((_) {\n'
+                                                        '          if (mounted && _scroll.hasClients) '
+                                                        '_scroll.jumpTo(_scroll.position.maxScrollExtent);\n'
+                                                        '        });\n'
+                                                        '      }\n'
+                                                        '    }\n'
+                                                        '  }\n'
+                                                        '  @override\n'
+                                                        '  void dispose() {\n'
+                                                        '    WidgetsBinding.instance.removeObserver(this); '
+                                                        '_voiceGeneration++; _voiceActive = false; '
+                                                        '_idleTimer?.cancel(); _voiceHistory.clear();\n'
+                                                        '    cancelBienAudio(); stopBienWav(); _latestWav = '
+                                                        'null; _token = null; _turns.clear(); '
+                                                        '_service.close(); _keyInput.dispose(); '
+                                                        '_input.dispose(); _scroll.dispose(); '
+                                                        'super.dispose();\n'
+                                                        '  }\n'
+                                                        '  @override\n'
+                                                        '  Widget build(BuildContext context) {\n'
+                                                        '    final scheme = Theme.of(context).colorScheme;\n'
+                                                        '    return Scaffold(\n'
+                                                        "      appBar: AppBar(title: const Text('Biển AI'), "
+                                                        "actions: [IconButton(tooltip: 'Xóa hội thoại và "
+                                                        "ngắt kết nối', onPressed: _busy ? null : () => "
+                                                        'setState(() { _token = null; _audioReady = false; '
+                                                        '_latestWav = null; _turns.clear(); '
+                                                        '_keyInput.clear(); _input.clear(); _error = null; '
+                                                        '}), icon: const Icon(Icons.logout))]),\n'
+                                                        '      body: SafeArea(child: Center(child: '
+                                                        'ConstrainedBox(constraints: const '
+                                                        'BoxConstraints(maxWidth: 720), child: '
+                                                        'Padding(padding: const EdgeInsets.all(16), child: '
+                                                        'Column(crossAxisAlignment: '
+                                                        'CrossAxisAlignment.stretch, children: [\n'
+                                                        '        Row(children: [Icon(Icons.auto_awesome, '
+                                                        'color: scheme.primary, size: 32), const '
+                                                        'SizedBox(width: 12), Expanded(child: Text(_token == '
+                                                        "null ? 'Local AI · Chưa kết nối' : 'Local API · Đã "
+                                                        "kết nối', style: const TextStyle(fontSize: 17, "
+                                                        'fontWeight: FontWeight.bold)))]),\n'
+                                                        '        const SizedBox(height: 8), const '
+                                                        "Text('9.10D.2 · Hội thoại thử nghiệm. Chờ tên Biển "
+                                                        'chỉ khi bật; tối đa 30 giây. Chưa điều khiển đèn. '
+                                                        "Ngữ cảnh trong RAM.'),\n"
+                                                        '        if (_busy) const '
+                                                        'LinearProgressIndicator(),\n'
+                                                        '        if (_recording && !_voiceActive) const '
+                                                        "Text('Đang thu âm tối đa 6 giây (cho phép "
+                                                        "microphone nếu được hỏi).'),\n"
+                                                        '        if (_error != null) Padding(padding: const '
+                                                        'EdgeInsets.symmetric(vertical: 8), child: '
+                                                        'Text(_error!, style: TextStyle(color: '
+                                                        'scheme.error))),\n'
+                                                        '        if (!BienPreviewService.supported) const '
+                                                        "Expanded(child: Center(child: Text('Biển AI Preview "
+                                                        'chỉ chạy tại trình duyệt localhost được phép. Không '
+                                                        "hỗ trợ Ngrok, LAN hoặc SoftAP ở bước này.')))\n"
+                                                        '        else if (_token == null) ...[\n'
+                                                        '          const SizedBox(height: 20), '
+                                                        'TextField(controller: _keyInput, obscureText: true, '
+                                                        'autocorrect: false, enableSuggestions: false, '
+                                                        "decoration: const InputDecoration(labelText: 'BIEN "
+                                                        "preview token (không phải Gateway Token)')),\n"
+                                                        '          const SizedBox(height: 12), '
+                                                        'FilledButton(onPressed: _busy ? null : _connect, '
+                                                        "child: const Text('Kết nối Biển AI')),\n"
+                                                        '        ] else ...[\n'
+                                                        '          Expanded(child: ListView(controller: '
+                                                        '_scroll, children: [if (_turns.isEmpty) const '
+                                                        'Padding(padding: EdgeInsets.all(24), child: '
+                                                        "Text('Hãy thử hỏi: Bạn tên gì?')),\n"
+                                                        '            for (final t in _turns) '
+                                                        'Align(alignment: t.user ? Alignment.centerRight : '
+                                                        'Alignment.centerLeft, child: Container(constraints: '
+                                                        'const BoxConstraints(maxWidth: 520), margin: const '
+                                                        'EdgeInsets.symmetric(vertical: 6), padding: const '
+                                                        'EdgeInsets.all(14), decoration: '
+                                                        'BoxDecoration(color: t.user ? '
+                                                        'scheme.primaryContainer : '
+                                                        'scheme.surfaceContainerHighest, borderRadius: '
+                                                        'BorderRadius.circular(16)), child: '
+                                                        'Column(mainAxisSize: MainAxisSize.min, '
+                                                        'crossAxisAlignment: CrossAxisAlignment.start, '
+                                                        "children: [Text(t.user ? 'Bạn' : 'Biển', style: "
+                                                        'const TextStyle(fontWeight: FontWeight.bold)), '
+                                                        'Text(t.text), if (t.route != null) Text(t.route!, '
+                                                        'style: const TextStyle(fontSize: 11))])))\n'
+                                                        '          ])),\n'
+                                                        '          if (_service.sessionReady) ...[\n'
+                                                        '            Text(_voiceStatus),\n'
+                                                        '            FilledButton.icon(\n'
+                                                        '              onPressed: _voiceActive ? () => '
+                                                        "_endVoice('Đã dừng phiên theo yêu cầu.') : (_busy ? "
+                                                        'null : () => _startVoice()),\n'
+                                                        '              icon: Icon(_voiceActive ? Icons.stop '
+                                                        ': Icons.mic),\n'
+                                                        "              label: Text(_voiceActive ? 'Dừng hội "
+                                                        "thoại' : 'Bắt đầu hội thoại'),\n"
+                                                        '            ),\n'
+                                                        '            if (_service.wakeReady && '
+                                                        '!_voiceActive) OutlinedButton.icon(\n'
+                                                        '              onPressed: _busy ? null : () => '
+                                                        '_startVoice(waitForWake: true),\n'
+                                                        '              icon: const Icon(Icons.hearing),\n'
+                                                        "              label: const Text('Chờ gọi Biển ơi "
+                                                        "(thử nghiệm)'),\n"
+                                                        '            ),\n'
+                                                        '          ],\n'
+                                                        '          if (_latestWav != null && !_voiceActive) '
+                                                        'Align(alignment: Alignment.centerLeft, child: '
+                                                        'TextButton.icon(\n'
+                                                        '            onPressed: _playing ? stopBienWav : '
+                                                        '(_busy ? null : _playLatest),\n'
+                                                        '            icon: Icon(_playing ? Icons.stop : '
+                                                        'Icons.volume_up),\n'
+                                                        "            label: Text(_playing ? 'Dừng phát' : "
+                                                        "'Phát câu trả lời mới nhất'),\n"
+                                                        '          )),\n'
+                                                        '          Row(crossAxisAlignment: '
+                                                        'CrossAxisAlignment.end, children: [Expanded(child: '
+                                                        'TextField(controller: _input, enabled: !_busy, '
+                                                        'maxLength: 600, minLines: 1, maxLines: 3, '
+                                                        "decoration: const InputDecoration(hintText: 'Nhập "
+                                                        "câu hỏi...'))), if (_audioReady) "
+                                                        "IconButton(tooltip: _recording ? 'Hủy thu âm' : "
+                                                        "'Thu âm 6 giây (thay nội dung ô nhập)', onPressed: "
+                                                        '_voiceActive ? null : (_recording ? cancelBienAudio '
+                                                        ': (_busy ? null : _record)), icon: Icon(_recording '
+                                                        '? Icons.stop : Icons.mic)), IconButton(tooltip: '
+                                                        "'Gửi', onPressed: _busy ? null : _send, icon: const "
+                                                        'Icon(Icons.send))]),\n'
+                                                        '        ],\n'
+                                                        '      ]))))),\n'
+                                                        '    );\n'
+                                                        '  }\n'
+                                                        '}\n'),
+ 'smart_light_app/lib/services/bien_preview_service.dart': ('40ad6d9191c9c40b228ef449721c59a52fa510cdc74c4e40296308812236651f',
+                                                            "import 'dart:async';\n"
+                                                            "import 'dart:convert';\n"
+                                                            "import 'dart:typed_data';\n"
+                                                            "import 'package:http/http.dart' as http;\n"
+                                                            '\n'
+                                                            'class BienPreviewService {\n'
+                                                            '  static bool get supported => '
+                                                            "['http://127.0.0.1:8092', "
+                                                            "'http://127.0.0.1:8090'].contains(Uri.base.origin);\n"
+                                                            '  bool ttsReady = false;\n'
+                                                            '  bool sessionReady = false;\n'
+                                                            '  bool wakeReady = false;\n'
+                                                            '  final http.Client _client = http.Client();\n'
+                                                            '  Future<Map<String, dynamic>> _request(String '
+                                                            'path, String token, {String? text, '
+                                                            'List<Map<String, String>>? history}) async {\n'
+                                                            "    if (!supported) throw StateError('Local "
+                                                            "preview only');\n"
+                                                            '    final request = http.Request(text == null ? '
+                                                            "'GET' : 'POST', "
+                                                            "Uri.parse('http://127.0.0.1:8091/bien/$path'))\n"
+                                                            '      ..followRedirects = false\n'
+                                                            "      ..headers['Authorization'] = 'Bearer "
+                                                            "$token';\n"
+                                                            '    if (text != null) {\n'
+                                                            "      request.headers['Content-Type'] = "
+                                                            "'application/json';\n"
+                                                            '      request.bodyBytes = '
+                                                            "utf8.encode(jsonEncode({'text': text, if "
+                                                            "(history != null) 'history': history}));\n"
+                                                            '    }\n'
+                                                            '    final response = await (() async => '
+                                                            'http.Response.fromStream(await '
+                                                            '_client.send(request)))().timeout(const '
+                                                            'Duration(seconds: 150));\n'
+                                                            '    if (response.statusCode != 200) throw '
+                                                            "StateError('HTTP ${response.statusCode}');\n"
+                                                            '    final decoded = '
+                                                            'jsonDecode(utf8.decode(response.bodyBytes));\n'
+                                                            '    if (decoded is! Map<String, dynamic> || '
+                                                            "decoded['preview_only'] != true) throw const "
+                                                            "FormatException('Invalid preview');\n"
+                                                            '    return decoded;\n'
+                                                            '  }\n'
+                                                            '  Future<bool> connect(String token) async {\n'
+                                                            "    final data = await _request('health', "
+                                                            'token);\n'
+                                                            "    if (data['status'] != 'ok' || !['9.10A', "
+                                                            "'9.10B', '9.10C', '9.10D.1', "
+                                                            "'9.10D.2'].contains(data['phase'])) throw const "
+                                                            "FormatException('Invalid health');\n"
+                                                            "    ttsReady = ['9.10C', '9.10D.1', "
+                                                            "'9.10D.2'].contains(data['phase']) && "
+                                                            "data['tts'] == true;\n"
+                                                            '    sessionReady = Uri.base.origin == '
+                                                            "'http://127.0.0.1:8092' && ['9.10D.1', "
+                                                            "'9.10D.2'].contains(data['phase']) && "
+                                                            "data['context'] == true && data['audio'] == "
+                                                            'true && ttsReady;\n'
+                                                            "    wakeReady = sessionReady && data['phase'] "
+                                                            "== '9.10D.2' && data['wake'] == true;\n"
+                                                            "    return ['9.10B', '9.10C', '9.10D.1', "
+                                                            "'9.10D.2'].contains(data['phase']) && "
+                                                            "data['audio'] == true;\n"
+                                                            '  }\n'
+                                                            '  Future<Map<String, dynamic>> chat(String '
+                                                            'token, String text) async {\n'
+                                                            "    final data = await _request('chat', token, "
+                                                            'text: text);\n'
+                                                            "    if (data['reply'] is! String || "
+                                                            "data['route'] is! String) throw const "
+                                                            "FormatException('Invalid answer');\n"
+                                                            '    return data;\n'
+                                                            '  }\n'
+                                                            '  Future<Map<String, dynamic>> '
+                                                            'sessionChat(String token, String text, '
+                                                            'List<Map<String, String>> history) async {\n'
+                                                            "    if (!sessionReady) throw StateError('Voice "
+                                                            "session unavailable');\n"
+                                                            "    final data = await _request('session-chat', "
+                                                            'token, text: text, history: history);\n'
+                                                            "    if (data['reply'] is! String || "
+                                                            "data['route'] is! String) throw const "
+                                                            "FormatException('Invalid answer');\n"
+                                                            "    final reply = data['reply'] as String;\n"
+                                                            '    if (reply.trim().isEmpty || reply.length > '
+                                                            "600) throw const FormatException('Invalid "
+                                                            "answer');\n"
+                                                            '    return data;\n'
+                                                            '  }\n'
+                                                            '  Future<bool> detectWake(String token, '
+                                                            'Uint8List pcm) async {\n'
+                                                            '    if (!wakeReady || Uri.base.origin != '
+                                                            "'http://127.0.0.1:8092' || pcm.length != "
+                                                            "192000) throw StateError('Wake preview "
+                                                            "unavailable');\n"
+                                                            "    final request = http.Request('POST', "
+                                                            "Uri.parse('http://127.0.0.1:8091/bien/wake'))\n"
+                                                            '      ..followRedirects = false\n'
+                                                            "      ..headers['Authorization'] = 'Bearer "
+                                                            "$token'\n"
+                                                            "      ..headers['Content-Type'] = "
+                                                            "'application/octet-stream'\n"
+                                                            '      ..bodyBytes = pcm;\n'
+                                                            '    final response = await (() async => '
+                                                            'http.Response.fromStream(await '
+                                                            '_client.send(request)))().timeout(const '
+                                                            'Duration(seconds: 90));\n'
+                                                            '    final data = '
+                                                            'jsonDecode(utf8.decode(response.bodyBytes));\n'
+                                                            '    if (response.statusCode != 200 || data is! '
+                                                            "Map<String, dynamic> || data['preview_only'] != "
+                                                            "true || data['wake_detected'] is! bool) {\n"
+                                                            "      throw StateError('Wake preview failed');\n"
+                                                            '    }\n'
+                                                            "    return data['wake_detected'] as bool;\n"
+                                                            '  }\n'
+                                                            '  Future<String> transcribe(String token, '
+                                                            'Uint8List pcm) async {\n'
+                                                            '    if (Uri.base.origin != '
+                                                            "'http://127.0.0.1:8092' || pcm.length != "
+                                                            "192000) throw StateError('Invalid capture');\n"
+                                                            "    final request = http.Request('POST', "
+                                                            "Uri.parse('http://127.0.0.1:8091/bien/transcribe'))\n"
+                                                            '      ..followRedirects = false\n'
+                                                            "      ..headers['Authorization'] = 'Bearer "
+                                                            "$token'\n"
+                                                            "      ..headers['Content-Type'] = "
+                                                            "'application/octet-stream'\n"
+                                                            '      ..bodyBytes = pcm;\n'
+                                                            '    final response = await (() async => '
+                                                            'http.Response.fromStream(await '
+                                                            '_client.send(request)))().timeout(const '
+                                                            'Duration(seconds: 90));\n'
+                                                            '    final data = '
+                                                            'jsonDecode(utf8.decode(response.bodyBytes));\n'
+                                                            '    if (response.statusCode != 200 || data is! '
+                                                            "Map<String, dynamic> || data['preview_only'] != "
+                                                            "true || data['transcript'] is! String) {\n"
+                                                            "      if (data is Map && data['error'] == "
+                                                            "'no_speech') throw StateError('Không phát hiện "
+                                                            "tiếng nói.');\n"
+                                                            "      if (data is Map && data['error'] == "
+                                                            "'clipping') throw StateError('Âm thanh quá lớn, "
+                                                            "hãy thử lại.');\n"
+                                                            "      throw StateError('ASR không phản hồi hợp "
+                                                            "lệ.');\n"
+                                                            '    }\n'
+                                                            "    final text = data['transcript'] as String;\n"
+                                                            '    if (text.trim().isEmpty || text.length > '
+                                                            "600) throw const FormatException('Invalid "
+                                                            "transcript');\n"
+                                                            '    return text;\n'
+                                                            '  }\n'
+                                                            '  Future<Uint8List> synthesize(String token, '
+                                                            'String reply) async {\n'
+                                                            '    if (!ttsReady || Uri.base.origin != '
+                                                            "'http://127.0.0.1:8092') throw StateError('TTS "
+                                                            "unavailable');\n"
+                                                            "    final data = await _request('tts', token, "
+                                                            'text: reply);\n'
+                                                            "    final encoded = data['wav_base64'];\n"
+                                                            '    if (encoded is! String || encoded.length > '
+                                                            "4194304) throw const FormatException('Invalid "
+                                                            "WAV');\n"
+                                                            '    final wav = base64Decode(encoded);\n'
+                                                            '    if (wav.length < 44 || wav.length > 3145728 '
+                                                            '|| ascii.decode(wav.sublist(0,4), allowInvalid: '
+                                                            "true) != 'RIFF' || "
+                                                            'ascii.decode(wav.sublist(8,12), allowInvalid: '
+                                                            "true) != 'WAVE') {\n"
+                                                            "      throw const FormatException('Invalid "
+                                                            "WAV');\n"
+                                                            '    }\n'
+                                                            '    return wav;\n'
+                                                            '  }\n'
+                                                            '  void close() => _client.close();\n'
+                                                            '}\n')}
+def main():
+    parser=argparse.ArgumentParser(); parser.add_argument('--root',default='.'); parser.add_argument('--apply',action='store_true'); args=parser.parse_args()
+    root=Path(args.root).resolve(); changes=[]
+    try:
+        for name,(expected,new) in PATCHES.items():
+            path=root/name; old=path.read_text(encoding='utf-8-sig')
+            if old==new: continue
+            if hashlib.sha256(old.encode()).hexdigest()!=expected: raise ValueError('Unexpected source: '+name)
+            changes.append((path,new))
+        for path,new in changes:
+            backup=path.with_name(path.name+'.pre910d2.bak')
+            if backup.exists() and backup.read_bytes()!=path.read_bytes(): raise ValueError('Backup conflict: '+str(backup))
+        for path,new in changes: print('MODIFY:',path)
+        if not changes: print('ALREADY_INSTALLED'); return
+        if not args.apply: print('DRY_RUN_PASS'); return
+        for path,new in changes:
+            backup=path.with_name(path.name+'.pre910d2.bak')
+            if not backup.exists(): backup.write_bytes(path.read_bytes())
+        for path,new in changes: path.write_text(new,encoding='utf-8')
+        print('APPLY_PASS')
+    except (OSError,ValueError) as e: print('STOP:',e); sys.exit(1)
+if __name__=='__main__': main()

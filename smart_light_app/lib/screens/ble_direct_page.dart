@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_blue_plus/flutter_blue_plus.dart';
 
 import '../services/ble_direct_service.dart';
-import '../voice_control_page.dart';
+import '../voice_control_platform.dart';
 
 class BleDirectPage extends StatefulWidget {
   const BleDirectPage({super.key});
