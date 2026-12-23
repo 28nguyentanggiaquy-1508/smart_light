@@ -78,7 +78,11 @@ Test-Path .\build\web_public\index.html
 Pop-Location
 ```
 
-Kiểm tra kết quả từng lệnh. Chỉ triển khai khi quá trình tạo web thành công và `Test-Path` trả về `True`. Nginx dùng thư mục `build/web_public`. Khi có công cụ kiểm tra tài nguyên LAN phiên bản F.1, chạy theo [hướng dẫn F.2](README_9_10F2.md) trước khi phục vụ trang.
+Kiểm tra kết quả từng lệnh. Chỉ triển khai khi quá trình tạo web thành công và `Test-Path` trả về `True`. Nginx dùng thư mục `build/web_public`. Từ thư mục gốc, kiểm tra tài nguyên web trước khi triển khai.
+
+```powershell
+python .\tools\check_bien_lan_9_10f1.py --web-root .\smart_light_app\build\web_public
+```
 
 ### 2. Khởi động dịch vụ lần đầu
 
@@ -205,9 +209,11 @@ docker compose @composeFiles ps
 
 ## Tài liệu theo tính năng
 
-- [Nhập văn bản](README_9_10A.md), [thu âm trên trình duyệt](README_9_10B.md) và [phát tiếng nói](README_9_10C.md)
-- [Phiên hội thoại](README_9_10D1.md) và [đánh thức trợ lý](README_9_10D2.md)
-- [Mô phỏng thiết bị](README_9_10E1.md) và [đọc trạng thái thật](README_9_10E42.md)
-- [Văn bản qua LAN](README_9_10F2.md), [giọng nói qua LAN](README_9_10F3.md), [phiên hội thoại qua LAN](README_9_10F4.md) và [trạng thái thiết bị qua LAN](README_9_10F5.md)
+Các liên kết dưới đây mở hướng dẫn cũ tại phiên bản `2b9f42c` trên GitHub.
+
+- [Nhập văn bản](https://github.com/28nguyentanggiaquy-1508/smart_light/blob/2b9f42c06737616e406891c66e4af50dc6341b59/README_9_10A.md), [thu âm trên trình duyệt](https://github.com/28nguyentanggiaquy-1508/smart_light/blob/2b9f42c06737616e406891c66e4af50dc6341b59/README_9_10F3.md) và [phát tiếng nói](https://github.com/28nguyentanggiaquy-1508/smart_light/blob/2b9f42c06737616e406891c66e4af50dc6341b59/README_9_10C.md)
+- [Phiên hội thoại](https://github.com/28nguyentanggiaquy-1508/smart_light/blob/2b9f42c06737616e406891c66e4af50dc6341b59/README_9_10D1.md) và [đánh thức trợ lý](https://github.com/28nguyentanggiaquy-1508/smart_light/blob/2b9f42c06737616e406891c66e4af50dc6341b59/README_9_10D2.md)
+- [Mô phỏng thiết bị](https://github.com/28nguyentanggiaquy-1508/smart_light/blob/2b9f42c06737616e406891c66e4af50dc6341b59/README_9_10E1.md) và [đọc trạng thái thật](https://github.com/28nguyentanggiaquy-1508/smart_light/blob/2b9f42c06737616e406891c66e4af50dc6341b59/README_9_10E42.md)
+- [Văn bản qua LAN](https://github.com/28nguyentanggiaquy-1508/smart_light/blob/2b9f42c06737616e406891c66e4af50dc6341b59/README_9_10F2.md), [giọng nói qua LAN](https://github.com/28nguyentanggiaquy-1508/smart_light/blob/2b9f42c06737616e406891c66e4af50dc6341b59/README_9_10F3.md), [phiên hội thoại qua LAN](https://github.com/28nguyentanggiaquy-1508/smart_light/blob/2b9f42c06737616e406891c66e4af50dc6341b59/README_9_10F4.md) và [trạng thái thiết bị qua LAN](https://github.com/28nguyentanggiaquy-1508/smart_light/blob/2b9f42c06737616e406891c66e4af50dc6341b59/README_9_10F5.md)
 
 Các hướng dẫn theo phiên bản mô tả quá trình nâng cấp từ từng mốc mã nguồn. Nếu mã hiện tại đã có tính năng tương ứng, bỏ qua bước chạy lại trình cài đặt cũ.
